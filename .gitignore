@@ -1,0 +1,10 @@
+node_modules
+dist
+screenshots
+*.local
+.DS_Store
+
+# Brand/design source files (not needed to build the site)
+*.pdf
+*.zip
+WhatsApp Image*
