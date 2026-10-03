@@ -18,4 +18,4 @@ export const STRENGTH_COLORS: Record<Strength, { soft: string; dark: string }> =
 }
 
 export const textureUrl = (k: Strength, face: 'front' | 'top' | 'bottom' | 'right' | 'left' | 'inside' | 'label') =>
-  `/textures/${k}_${face}.jpg`
+  `${import.meta.env.BASE_URL}textures/${k}_${face}.jpg`

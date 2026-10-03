@@ -4,7 +4,7 @@ import { t } from '../content'
 export function StaticBox() {
   return (
     <div className="static-box">
-      <img src="/textures/500_front.jpg" width={900} height={663} alt={t.fallbackAlt} decoding="async" />
+      <img src={`${import.meta.env.BASE_URL}textures/500_front.jpg`} width={900} height={663} alt={t.fallbackAlt} decoding="async" />
     </div>
   )
 }

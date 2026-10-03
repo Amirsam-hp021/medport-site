@@ -220,8 +220,8 @@ body.is-deep .site-header.is-open {
   width: 128px;
   height: 48px;
   background: currentColor;
-  -webkit-mask: url('/textures/esteline-logo-mask.png') left center / contain no-repeat;
-  mask: url('/textures/esteline-logo-mask.png') left center / contain no-repeat;
+  -webkit-mask: url('../../public/textures/esteline-logo-mask.png') left center / contain no-repeat;
+  mask: url('../../public/textures/esteline-logo-mask.png') left center / contain no-repeat;
 }
 .nav-desktop ul {
   display: flex;

@@ -19,16 +19,17 @@ function favicon(): string {
 }
 
 /** Fills {{tokens}} in index.html from src/content.ts and emits favicon + Open Graph image. */
-function siteMeta(): Plugin {
+function siteMeta(base: string): Plugin {
   const t = dictionaries[DEFAULT_LOCALE]
-  const abs = (path: string) => (site.url ? new URL(path, site.url).href : path)
+  const abs = (path: string) => (site.url ? new URL(path, site.url).href : base + path)
   const vars: Record<string, string> = {
     lang: DEFAULT_LOCALE,
     title: t.meta.title,
     description: t.meta.description,
-    ogImage: abs('/og-image.jpg'),
+    favicon: base + 'favicon.svg',
+    ogImage: abs('og-image.jpg'),
     ogImageAlt: t.meta.ogImageAlt,
-    url: abs('/'),
+    url: abs(''),
   }
   return {
     name: 'medport-site-meta',
@@ -38,12 +39,12 @@ function siteMeta(): Plugin {
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (req.url === '/favicon.svg') {
+        if (req.url === base + 'favicon.svg') {
           res.setHeader('Content-Type', 'image/svg+xml')
           res.end(favicon())
           return
         }
-        if (req.url === '/og-image.jpg' && !existsSync(OG_IMAGE)) {
+        if (req.url === base + 'og-image.jpg' && !existsSync(OG_IMAGE)) {
           res.setHeader('Content-Type', 'image/jpeg')
           res.end(readFileSync(OG_FALLBACK))
           return
@@ -61,8 +62,12 @@ function siteMeta(): Plugin {
   }
 }
 
+// Sub-path hosting (e.g. GitHub Pages at /medport-site/) sets BASE_PATH; default is the domain root.
+const base = process.env.BASE_PATH || '/'
+
 export default defineConfig({
-  plugins: [react(), siteMeta()],
+  base,
+  plugins: [react(), siteMeta(base)],
   // three.js and GSAP are loaded with dynamic import() after first paint, so they get their own chunks.
   build: { target: 'es2020' },
 })
