@@ -1,4 +1,4 @@
-import { MathUtils, Vector3, type Mesh, type Object3D, type PerspectiveCamera } from 'three'
+import { MathUtils, Vector3, type Group, type Mesh, type Object3D, type PerspectiveCamera } from 'three'
 import { kindOf, measureRegion, type Kind, type Layout } from '../lib/layout'
 import { KEYFRAMES, PRODUCTS_KEY } from './keyframes'
 import { poseScene, refs, sceneReady, type PoseInput } from './pose'
@@ -27,7 +27,7 @@ interface Bounds { x0: number; x1: number; y0: number; y1: number }
 /** Screen-space (NDC) bounds of all visible geometry, from the real vertices. */
 function measure(list: PoseInput[], camera: PerspectiveCamera): Bounds {
   const b = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }
-  const roots: Object3D[] = [...refs.boxes, refs.vial, ...refs.showVials].filter((o): o is Object3D => !!o)
+  const roots: Object3D[] = [...refs.boxes, refs.vial, ...refs.showVials].filter((o): o is Group => !!o)
   for (const input of list) {
     poseScene(input)
     refs.stage!.updateMatrixWorld(true)
