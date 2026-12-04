@@ -1,8 +1,8 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { DEFAULT_LOCALE, dictionaries, site } from './src/content'
+import { DEFAULT_LOCALE, dictionaries, LOCALES, localePath, site } from './src/content'
 
 const root = __dirname
 const LOGO = resolve(root, 'public/textures/esteline-logo-mask.png')
@@ -18,9 +18,13 @@ function favicon(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><filter id="w"><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter></defs><rect width="64" height="64" rx="14" fill="#243151"/><svg x="11" y="11" width="42" height="42" viewBox="-4 0 180 181"><image width="926" height="181" filter="url(#w)" href="data:image/png;base64,${png}"/></svg></svg>`
 }
 
-/** Fills {{tokens}} in index.html from src/content.ts and emits favicon + Open Graph image. */
+/**
+ * Fills {{tokens}} in index.html from src/content.ts and emits favicon + Open Graph image.
+ * After the build, writes <lang>/index.html for every other language with translated meta tags.
+ */
 function siteMeta(base: string): Plugin {
   const t = dictionaries[DEFAULT_LOCALE]
+  let outDir = resolve(root, 'dist')
   const abs = (path: string) => (site.url ? new URL(path, site.url).href : base + path)
   const vars: Record<string, string> = {
     lang: DEFAULT_LOCALE,
@@ -31,11 +35,41 @@ function siteMeta(base: string): Plugin {
     ogImageAlt: t.meta.ogImageAlt,
     url: abs(''),
   }
+  const hreflang = [
+    ...LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${escape(abs(localePath(l)))}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${escape(abs(''))}" />`,
+  ].join('\n    ')
   return {
     name: 'medport-site-meta',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir)
+    },
     transformIndexHtml: {
       order: 'pre',
-      handler: (html) => html.replace(/\{\{(\w+)\}\}/g, (m, key: string) => (key in vars ? escape(vars[key]) : m)),
+      handler: (html) =>
+        html
+          .replace('<!--hreflang-->', hreflang)
+          .replace(/\{\{(\w+)\}\}/g, (m, key: string) => (key in vars ? escape(vars[key]) : m)),
+    },
+    closeBundle() {
+      const file = resolve(outDir, 'index.html')
+      if (!existsSync(file)) return
+      const html = readFileSync(file, 'utf8')
+      for (const l of LOCALES) {
+        if (l === DEFAULT_LOCALE) continue
+        const d = dictionaries[l]
+        const swap: [string, string][] = [
+          [`<html lang="${DEFAULT_LOCALE}"`, `<html lang="${l}"`],
+          [escape(t.meta.title), escape(d.meta.title)],
+          [escape(t.meta.description), escape(d.meta.description)],
+          [escape(t.meta.ogImageAlt), escape(d.meta.ogImageAlt)],
+          [`property="og:url" content="${escape(abs(''))}"`, `property="og:url" content="${escape(abs(localePath(l)))}"`],
+          [`rel="canonical" href="${escape(abs(''))}"`, `rel="canonical" href="${escape(abs(localePath(l)))}"`],
+        ]
+        const out = swap.reduce((h, [from, to]) => h.split(from).join(to), html)
+        mkdirSync(resolve(outDir, l), { recursive: true })
+        writeFileSync(resolve(outDir, l, 'index.html'), out)
+      }
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {

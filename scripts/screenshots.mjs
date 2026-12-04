@@ -12,7 +12,9 @@ const SIZES = [
   { name: '844x390', width: 844, height: 390, mobile: true },
   { name: '1440x900', width: 1440, height: 900, mobile: false },
 ]
-const SECTIONS = ['top', 'inside', 'vial', 'products', 'handling', 'company', 'contact']
+const SECTIONS = ['top', 'inside', 'vial', 'products', 'handling', 'indications', 'dosing', 'onset', 'clinical', 'safety', 'company', 'contact', 'write']
+/** Extra pass per language at two sizes: gate + a few sections. */
+const LOCALE_PASS = { locales: ['hy', 'ru'], sizes: ['390x844', '1440x900'], sections: ['top', 'products', 'indications', 'clinical', 'write'] }
 
 const server = await preview({ preview: { port: 4321, strictPort: true } })
 const base = 'http://localhost:4321/'
@@ -28,6 +30,11 @@ for (const size of SIZES) {
     isMobile: size.mobile,
     hasTouch: size.mobile,
   })
+  // First screen: the healthcare-professional gate. Screenshot it once, then skip it via storage.
+  await page.goto(base, { waitUntil: 'domcontentloaded' })
+  await page.waitForSelector('.gate')
+  await page.screenshot({ path: `${dir}/00-gate.png` })
+  await page.evaluate(() => localStorage.setItem('medport-hcp-confirmed', '1'))
   page.on('console', (m) => m.type() === 'error' && problems.push(`${size.name} console: ${m.text()}`))
   page.on('pageerror', (e) => problems.push(`${size.name} error: ${e.message}`))
   await page.goto(base, { waitUntil: 'networkidle' })
@@ -68,6 +75,38 @@ for (const size of SIZES) {
   )
   if (smallTargets.length) problems.push(`${size.name}: small tap targets: ${smallTargets.join(', ')}`)
   await page.close()
+}
+
+for (const loc of LOCALE_PASS.locales) {
+  for (const sizeName of LOCALE_PASS.sizes) {
+    const size = SIZES.find((x) => x.name === sizeName)
+    const dir = `screenshots/${loc}/${size.name}`
+    await mkdir(dir, { recursive: true })
+    const page = await browser.newPage({
+      viewport: { width: size.width, height: size.height },
+      deviceScaleFactor: size.mobile ? 2 : 1,
+      isMobile: size.mobile,
+      hasTouch: size.mobile,
+    })
+    page.on('pageerror', (e) => problems.push(`${loc} ${size.name} error: ${e.message}`))
+    await page.goto(`${base}${loc}/`, { waitUntil: 'networkidle' })
+    await page.screenshot({ path: `${dir}/00-gate.png` })
+    await page.evaluate(() => localStorage.setItem('medport-hcp-confirmed', '1'))
+    await page.reload({ waitUntil: 'networkidle' })
+    await page.waitForSelector('.gl-layer.is-ready, .static-box', { timeout: 20000 }).catch(() => {})
+    for (const [i, id] of LOCALE_PASS.sections.entries()) {
+      await page.evaluate((id) => {
+        const el = document.getElementById(id)
+        const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2
+        window.scrollTo({ top: y, behavior: 'instant' })
+      }, id)
+      await page.waitForTimeout(1400)
+      await page.screenshot({ path: `${dir}/${String(i + 1).padStart(2, '0')}-${id}.png` })
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    if (overflow > 0) problems.push(`${loc} ${size.name}: horizontal overflow of ${overflow}px`)
+    await page.close()
+  }
 }
 
 await browser.close()

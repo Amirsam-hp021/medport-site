@@ -15,12 +15,15 @@ After visual changes, run `npm run build && npm run shots` and look at the scree
 
 ## Where things live
 
-- **All copy**: `src/content.ts` (`site` = language-independent facts, `dictionaries.en` = copy). Never hard-code user-facing text in components. `index.html` meta tags are filled from it by the plugin in `vite.config.ts` (`{{title}}`, `{{description}}`, …).
+- **All copy**: `src/content.ts` (`site` = language-independent facts, `clinicalData`/`dosingData` = study and dosing numbers, `dictionaries.en|hy|ru` = copy). Product facts come from the manufacturer catalogue `../Masport.pdf`. Never hard-code user-facing text in components. `index.html` meta tags are filled from it by the plugin in `vite.config.ts` (`{{title}}`, `{{description}}`, …).
 - **Keyframes**: `src/three/keyframes.ts` is the only place for poses (desktop and compact sets, product row, carousel, open-box params).
 - **Pose logic**: `src/three/pose.ts` `poseScene()` is a pure function used by both the render loop (`Scene.tsx` Rig) and the fitter (`fit.ts`). Keep it that way so the fit matches what renders.
 - **Shared state**: `src/three/state.ts` has no three.js imports, because the HTML UI (ProductViewer) writes to it before the 3D chunk loads. `viewer` (selected/open) is owned by the UI; `motion.ts` animates the 3D toward it.
 - **Breakpoints**: `src/lib/layout.ts` `MQ` and the matching media queries in `src/styles/global.css`. Change both together.
 - **Textures**: `public/textures/<150|300|500>_<front|top|bottom|right|left|inside|label>.jpg`, plus `esteline-logo-mask.png` (CSS mask logo and generated favicon).
+- **Languages**: locale comes from the URL (`/`, `/hy/`, `/ru/`), see `detectLocale()` in `content.ts`. Switching reloads the page. The build plugin in `vite.config.ts` writes `dist/hy/index.html` and `dist/ru/index.html` with translated meta tags and hreflang links.
+- **Medical info** (`src/sections/Info.tsx`) and the **contact form** (`src/sections/ContactForm.tsx`) are opaque panels inside `<main>` but not `main > section` and without `.copy`, so the 3D keyframes and phone fitting ignore them. Keep it that way, or the keyframe indexes shift.
+- **HCP gate**: `src/components/HcpGate.tsx`, answer stored in localStorage `medport-hcp-confirmed`.
 - Reference prototype (visual/motion source of truth): `medport-assets/reference/prototype.html`.
 
 ## Conventions
@@ -37,6 +40,6 @@ After visual changes, run `npm run build && npm run shots` and look at the scree
 
 ## Open placeholders
 
-- `site.email` in `src/content.ts` is `[EMAIL]`.
-- `site.url` is empty (Open Graph URLs are relative until it is set).
+- `site.form.endpoint` is empty: the contact form falls back to opening the visitor's mail app. Set a Formspree or Web3Forms endpoint to send directly.
+- Armenian (`hy`) and Russian (`ru`) copy needs review by a native medical translator.
 - The "Report a side effect" button was removed on request; add it back in `Contact` (`src/sections/Sections.tsx`) once there is a URL.

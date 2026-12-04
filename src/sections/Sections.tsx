@@ -105,8 +105,8 @@ export function Contact() {
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </address>
         <div className="actions">
-          <a className="btn btn-solid" href={`mailto:${site.email}`}>
-            {c.email}
+          <a className="btn btn-solid" href="#write">
+            {c.write}
           </a>
         </div>
       </div>

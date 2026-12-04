@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { t } from '../content'
 import { MQ } from '../lib/layout'
 import { Icon } from './Icons'
+import { LangSwitch } from './LangSwitch'
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
@@ -71,6 +72,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="bar-actions">
+          <LangSwitch />
           <a className="btn btn-line btn-small header-contact" href="#contact">
             {t.nav.contact}
           </a>

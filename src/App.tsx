@@ -1,8 +1,11 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Header } from './components/Header'
+import { HcpGate } from './components/HcpGate'
 import { StaticBox } from './components/StaticBox'
 import { glStatus, hasWebGL } from './lib/device'
 import { useStore } from './lib/store'
+import { ContactForm } from './sections/ContactForm'
+import { MedicalInfo } from './sections/Info'
 import { ProductViewer } from './sections/ProductViewer'
 import { Company, Contact, Footer, Handling, Hero, Inside, VialStory } from './sections/Sections'
 
@@ -84,10 +87,14 @@ export default function App() {
         <VialStory />
         <ProductViewer />
         <Handling />
+        {/* Not a `main > section`: the 3D keyframes skip it (see Info.tsx). */}
+        <MedicalInfo />
         <Company />
         <Contact />
+        <ContactForm />
       </main>
       <Footer />
+      <HcpGate />
     </>
   )
 }
