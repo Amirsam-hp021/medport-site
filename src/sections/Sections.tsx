@@ -65,12 +65,12 @@ export function Handling() {
         <h2 id="handling-title">{c.title}</h2>
         <ul className="care">
           {c.items.map((item) => (
-            <li key={item.title}>
-              <Icon name={item.icon as IconName} />
-              <div>
-                <b>{item.title}</b>
-                <span>{item.text}</span>
-              </div>
+            <li key={item.value}>
+              <span className="care-value">
+                <Icon name={item.icon as IconName} />
+                {item.value}
+              </span>
+              <span className="care-text">{item.text}</span>
             </li>
           ))}
         </ul>

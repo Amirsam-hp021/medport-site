@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { t } from '../content'
 import { MQ } from '../lib/layout'
 import { Icon } from './Icons'
-import { LangSwitch } from './LangSwitch'
+import { LangSelect, LangSwitch } from './LangSwitch'
 
-const FOCUSABLE = 'a[href], button:not([disabled])'
+const FOCUSABLE = 'a[href], button:not([disabled]), select'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -72,7 +72,8 @@ export function Header() {
           </ul>
         </nav>
         <div className="bar-actions">
-          <LangSwitch />
+          <LangSwitch className="only-desktop" />
+          <LangSelect className="only-compact" />
           <a className="btn btn-line btn-small header-contact" href="#contact">
             {t.nav.contact}
           </a>
@@ -104,6 +105,7 @@ export function Header() {
         <a className="btn btn-solid" href="#contact" onClick={close}>
           {t.nav.contact}
         </a>
+        <LangSwitch className="lang-big" />
       </div>
     </header>
   )

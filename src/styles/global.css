@@ -146,6 +146,27 @@ p {
 
 /* ---------- fixed layers ---------- */
 
+/* Soft light behind the product so the 3D never floats on a flat color. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 48% at 72% 50%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 85% 85%, color-mix(in srgb, var(--s500) 16%, transparent), transparent 70%);
+  transition: opacity 0.9s ease;
+}
+body.is-deep::before {
+  opacity: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) body::before {
+    background: radial-gradient(ellipse 45% 50% at 72% 50%, rgba(96, 138, 168, 0.22), transparent 70%);
+  }
+}
+
 #vp-probe {
   position: fixed;
   top: 0;
@@ -213,6 +234,16 @@ body.is-deep .site-header {
 body.is-deep .site-header.is-scrolled,
 body.is-deep .site-header.is-open {
   background: rgba(36, 49, 81, 0.82);
+}
+/* backdrop-filter would make the header the containing block of the fixed menu panel,
+   trapping the full-screen menu inside the 60px bar. The open menu has its own solid background. */
+.site-header.is-open {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--ground);
+}
+body.is-deep .site-header.is-open {
+  background: var(--deep);
 }
 .bar {
   position: relative;
@@ -612,36 +643,43 @@ body.is-deep .specs dt {
   margin: 14px 0 0;
 }
 
-/* storage and handling */
+/* storage and handling: four stat tiles */
 .care {
   list-style: none;
   margin: 26px 0 0;
   padding: 0;
   display: grid;
-  gap: 4px;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 .care li {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 14px;
-  align-items: start;
-  padding: 14px 0;
-  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+}
+.care-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 26px/1.1 var(--font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 .care .icon {
-  width: 26px;
-  height: 26px;
+  flex: none;
+  width: 22px;
+  height: 22px;
   stroke: var(--accent-soft);
   stroke-width: 1.6;
-  margin-top: 1px;
 }
-.care b {
-  display: block;
-  font-weight: 500;
-}
-.care span {
+.care-text {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 .note {
   font-size: 14px;
@@ -722,6 +760,64 @@ body.is-deep .specs dt {
 }
 body.is-deep .site-header .lang a:not([aria-current='true']) {
   color: var(--deep-muted);
+}
+
+.lang-select {
+  position: relative;
+  align-items: center;
+}
+.lang-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 30px 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  color: inherit;
+  font: 500 14px/1 var(--font-body);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+body.is-deep .lang-select select {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+}
+.lang-select select option {
+  color: #243151;
+}
+.lang-select .icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.lang-big {
+  gap: 8px;
+  margin-top: auto;
+}
+.lang-big a {
+  flex: 1;
+  min-height: 52px;
+  border: 1px solid var(--hairline);
+  font-size: 15px;
+}
+.lang-big a[aria-current='true'] {
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--ground);
+  border-color: var(--ink);
+}
+body.is-deep .lang-big a {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+body.is-deep .lang-big a[aria-current='true'] {
+  background: #fff;
+  color: #243151;
 }
 
 /* ---------- healthcare-professional gate ---------- */
@@ -1338,17 +1434,6 @@ body.gate-open {
   .care {
     margin-top: 10px;
   }
-  .care li {
-    grid-template-columns: 30px 1fr;
-    gap: 12px;
-    padding: 9px 0;
-  }
-  .care b {
-    line-height: 1.35;
-  }
-  .care span {
-    line-height: 1.4;
-  }
   .note {
     margin-top: 10px;
   }
@@ -1633,5 +1718,81 @@ body.gate-open {
   }
   .bar-actions {
     gap: 2px;
+  }
+}
+
+/* ---------- phone polish ---------- */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
+  body::before {
+    background:
+      radial-gradient(ellipse 75% 34% at 50% 30%, rgba(255, 255, 255, 0.95), transparent 72%),
+      radial-gradient(ellipse 80% 30% at 50% 48%, color-mix(in srgb, var(--s500) 14%, transparent), transparent 72%);
+  }
+  /* Lighter header: borderless menu button, compact pills. */
+  .site-header .icon-btn.menu-toggle {
+    border-color: transparent;
+    background: transparent;
+  }
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    box-shadow: 0 1px 0 var(--card-border);
+  }
+  .bar-actions {
+    gap: 6px;
+  }
+  .copy {
+    border-radius: 26px;
+    box-shadow: 0 18px 48px rgba(36, 49, 81, 0.12);
+  }
+  .copy h2 {
+    letter-spacing: -0.01em;
+  }
+  .specs > div {
+    grid-template-columns: 84px 1fr;
+    column-gap: 14px;
+  }
+  .specs dd {
+    font-size: 15.5px;
+  }
+  /* Phone and email: compact lines, but a full 44px tap area. */
+  .contact address a {
+    display: inline-block;
+    min-height: 0;
+    padding: 11px 0;
+    margin: -11px 0;
+  }
+  .contact address {
+    font-size: 16px;
+  }
+  .care {
+    gap: 8px;
+  }
+  .care li {
+    padding: 12px 14px 14px;
+    border-radius: 16px;
+    gap: 4px;
+    background: color-mix(in srgb, var(--ground) 70%, transparent);
+  }
+  .care-value {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .care .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .care-text {
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+  .lede {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .hero .actions {
+    margin: 18px 0 14px;
+  }
+  .hero .rx {
+    font-size: 13px;
   }
 }

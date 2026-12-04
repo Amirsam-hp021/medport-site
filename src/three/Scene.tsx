@@ -8,7 +8,7 @@ import { kindOf, layoutStore } from '../lib/layout'
 import { useStore } from '../lib/store'
 import { Box } from './Box'
 import { STRENGTHS } from './constants'
-import { fitStage } from './fit'
+import { fitStage, lastRegion } from './fit'
 import { bindScroll, bindViewer } from './motion'
 import { poseScene, refs, sceneReady } from './pose'
 import { deepStore, pointer, S, selWeights, setRenderCallback, view } from './state'
@@ -16,6 +16,8 @@ import { configureTextures, preloadAll } from './textures'
 import { Vial } from './Vial'
 
 const GROUND_SHADOW = 0.12
+/** Floor shadow: hidden in the navy part of the page and on phones, where it reads as a hard line. */
+const groundOpacity = () => (deepStore.get() || layoutStore.get() === 'phone' ? 0 : GROUND_SHADOW)
 
 /** Approach `target` at a frame-rate independent rate (`rate` = fraction per 60 fps frame). */
 const approach = (value: number, target: number, rate: number, dt: number) =>
@@ -52,9 +54,31 @@ function KeyLight({ shadowSize }: { shadowSize: number }) {
   return <directionalLight ref={ref} position={[3, 7, 5]} intensity={0.9 * Math.PI} castShadow />
 }
 
+/**
+ * Phone layout: the stage is sized to fit above the TALLEST text card, so above shorter cards there is
+ * extra room. This returns how far (CSS px) to move the picture down so the box sits centered in the
+ * free space above the card that is on screen now. Size never changes, only the vertical position.
+ */
+function phoneShiftTarget(): number {
+  if (!lastRegion) return 0
+  const vh = window.innerHeight
+  const sections = document.querySelectorAll<HTMLElement>('main > section')
+  let card: HTMLElement | null = null
+  for (const s of sections) {
+    if (s.getBoundingClientRect().top <= vh * 0.6) card = s.querySelector<HTMLElement>('.copy')
+  }
+  if (!card) return 0
+  const probe = document.getElementById('vp-probe')
+  const svh = probe ? probe.getBoundingClientRect().height : vh
+  const safeBottom = probe ? parseFloat(getComputedStyle(probe).paddingBottom) || 0 : 0
+  const freeBottom = svh - safeBottom - 16 - card.offsetHeight - 12
+  return Math.max(0, (freeBottom - lastRegion.bottom) / 2)
+}
+
 /** Poses the scene every rendered frame and keeps rendering only while something moves. */
 function Rig({ device }: { device: DeviceProfile }) {
   const layout = useStore(layoutStore)
+  const shift = useRef({ y: 0 })
   useFrame((state, delta) => {
     if (!sceneReady()) return
     const dt = Math.min(delta, 0.1)
@@ -70,12 +94,20 @@ function Rig({ device }: { device: DeviceProfile }) {
     poseScene({ S, sel: selWeights(), open: view.open, spin: view.spin, car: view.car + view.drag, float, kind })
     refs.stage!.rotation.set(pointer.y * 0.05, pointer.x * 0.1, 0)
 
+    const target = layout === 'phone' ? phoneShiftTarget() : 0
+    shift.current.y = approach(shift.current.y, target, device.reduceMotion ? 1 : 0.12, dt)
+    const cam = state.camera as PerspectiveCamera
+    const { width: w, height: h } = state.size
+    if (Math.abs(shift.current.y) > 0.25) cam.setViewOffset(w, h, 0, -shift.current.y, w, h)
+    else if (cam.view?.enabled) cam.clearViewOffset()
+
     const moving =
       idle > 0.001 ||
       Math.abs(pointer.tx - pointer.x) > 1e-4 ||
       Math.abs(pointer.ty - pointer.y) > 1e-4 ||
       Math.abs(view.spinT - view.spin) > 1e-4 ||
-      Math.abs(view.drag) > 1e-4
+      Math.abs(view.drag) > 1e-4 ||
+      Math.abs(target - shift.current.y) > 0.25
     if (moving && !document.hidden) state.invalidate()
   })
   return null
@@ -125,10 +157,12 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
     })
     const unbindScroll = bindScroll(invalidate)
     const unbindViewer = bindViewer(invalidate)
-    const unbindDeep = deepStore.subscribe((deep) => {
+    const fadeGround = () => {
       const mat = ground.current?.material as ShadowMaterial | undefined
-      if (mat) gsap.to(mat, { opacity: deep ? 0 : GROUND_SHADOW, duration: 0.8, onUpdate: invalidate })
-    })
+      if (mat) gsap.to(mat, { opacity: groundOpacity(), duration: 0.8, onUpdate: invalidate })
+    }
+    const unbindDeep = deepStore.subscribe(fadeGround)
+    const unbindLayout = layoutStore.subscribe(fadeGround)
     const onPointer = (e: PointerEvent) => {
       if (!device.parallax) return
       pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2
@@ -136,6 +170,8 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
       invalidate()
     }
     const onVisible = () => !document.hidden && invalidate()
+    const onScroll = () => layoutStore.get() === 'phone' && invalidate()
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('pointermove', onPointer, { passive: true })
     document.addEventListener('visibilitychange', onVisible)
     return () => {
@@ -144,7 +180,9 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
       unbindScroll()
       unbindViewer()
       unbindDeep()
+      unbindLayout()
       window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('scroll', onScroll)
       document.removeEventListener('visibilitychange', onVisible)
     }
   }, [gl, invalidate, device, onReady])
@@ -173,7 +211,7 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
       >
         <mesh ref={ground} rotation-x={-Math.PI / 2} position-y={-1.35} receiveShadow>
           <planeGeometry args={[40, 40]} />
-          <shadowMaterial transparent opacity={deepStore.get() ? 0 : GROUND_SHADOW} />
+          <shadowMaterial transparent opacity={groundOpacity()} />
         </mesh>
         {STRENGTHS.map((k, i) => (
           <Box key={k} strength={k} index={i} />

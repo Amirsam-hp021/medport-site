@@ -135,12 +135,12 @@ const en = {
   handling: {
     title: 'Storage and handling',
     items: [
-      { icon: 'thermo', title: 'Store at 2–8 °C', text: 'Keep in a refrigerator before and after opening.' },
-      { icon: 'drop', title: 'Reconstitute with sodium chloride 0.9%', text: 'The solvent vial is supplied in the box.' },
-      { icon: 'clock', title: 'Use within 8 hours', text: 'After reconstitution.' },
-      { icon: 'shield', title: 'Prescription only', text: 'Keep out of the reach of children.' },
+      { icon: 'thermo', value: '2–8 °C', text: 'Store in a refrigerator' },
+      { icon: 'drop', value: 'NaCl 0.9%', text: 'Solvent supplied in the box' },
+      { icon: 'clock', value: '8 h', text: 'Use within 8 hours of reconstitution' },
+      { icon: 'shield', value: 'Rx', text: 'Prescription-only medicine' },
     ],
-    note: 'Always follow the package leaflet.',
+    note: 'Keep out of the reach of children. Always follow the package leaflet.',
   },
   info: {
     kicker: 'Medical information for healthcare professionals',
@@ -377,12 +377,12 @@ const hy = {
   handling: {
     title: 'Պահպանում և օգտագործում',
     items: [
-      { icon: 'thermo', title: 'Պահել 2–8 °C ջերմաստիճանում', text: 'Պահել սառնարանում՝ բացելուց առաջ և հետո։' },
-      { icon: 'drop', title: 'Լուծել նատրիումի քլորիդ 0,9%-ով', text: 'Լուծիչի սրվակը տուփի մեջ է։' },
-      { icon: 'clock', title: 'Օգտագործել 8 ժամվա ընթացքում', text: 'Լուծելուց հետո։' },
-      { icon: 'shield', title: 'Միայն դեղատոմսով', text: 'Պահել երեխաների համար անհասանելի վայրում։' },
+      { icon: 'thermo', value: '2–8 °C', text: 'Պահել սառնարանում' },
+      { icon: 'drop', value: 'NaCl 0,9%', text: 'Լուծիչը տուփում է' },
+      { icon: 'clock', value: '8 ժ', text: 'Լուծելուց հետո՝ 8 ժամում' },
+      { icon: 'shield', value: 'Rx', text: 'Միայն դեղատոմսով' },
     ],
-    note: 'Միշտ հետևեք ներդիր թերթիկի հրահանգներին։',
+    note: 'Պահել երեխաների համար անհասանելի վայրում։ Միշտ հետևեք ներդիր թերթիկին։',
   },
   info: {
     kicker: 'Բժշկական տեղեկատվություն բուժաշխատողների համար',
@@ -617,12 +617,12 @@ const ru = {
   handling: {
     title: 'Хранение и обращение',
     items: [
-      { icon: 'thermo', title: 'Хранить при 2–8 °C', text: 'Хранить в холодильнике до и после вскрытия.' },
-      { icon: 'drop', title: 'Разводить натрия хлоридом 0,9%', text: 'Флакон с растворителем находится в упаковке.' },
-      { icon: 'clock', title: 'Использовать в течение 8 часов', text: 'После разведения.' },
-      { icon: 'shield', title: 'Только по рецепту', text: 'Хранить в недоступном для детей месте.' },
+      { icon: 'thermo', value: '2–8 °C', text: 'Хранить в холодильнике' },
+      { icon: 'drop', value: 'NaCl 0,9%', text: 'Растворитель в упаковке' },
+      { icon: 'clock', value: '8 ч', text: '8 часов после разведения' },
+      { icon: 'shield', value: 'Rx', text: 'Только по рецепту' },
     ],
-    note: 'Всегда следуйте инструкции по применению.',
+    note: 'Хранить в недоступном для детей месте. Всегда следуйте инструкции.',
   },
   info: {
     kicker: 'Медицинская информация для специалистов здравоохранения',

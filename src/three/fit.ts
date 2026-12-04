@@ -3,6 +3,9 @@ import { kindOf, measureRegion, type Kind, type Layout } from '../lib/layout'
 import { KEYFRAMES, PRODUCTS_KEY } from './keyframes'
 import { poseScene, refs, sceneReady, type PoseInput } from './pose'
 
+/** The region the stage was last fitted into (CSS px). The phone Rig re-centers within free space below the header. */
+export let lastRegion: { top: number; bottom: number } | null = null
+
 /** Keep this much free space around the union of all poses (fraction of the region). */
 const MARGIN = 0.05
 /** Never blow the scene up beyond this, even on very large regions. */
@@ -58,11 +61,13 @@ export function fitStage(camera: PerspectiveCamera, width: number, height: numbe
   if (!stage || !sceneReady() || width < 1 || height < 1) return
   const kind = kindOf(layout)
 
+  camera.clearViewOffset()
   camera.aspect = width / height
   camera.updateProjectionMatrix()
   camera.updateMatrixWorld()
 
   const r = measureRegion(layout, width)
+  lastRegion = { top: r.top, bottom: r.bottom }
   const R = {
     x0: (r.left / width) * 2 - 1,
     x1: (r.right / width) * 2 - 1,
