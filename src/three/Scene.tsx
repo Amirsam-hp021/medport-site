@@ -14,6 +14,7 @@ import { poseScene, refs, sceneReady } from './pose'
 import { deepStore, pointer, S, selWeights, setRenderCallback, view } from './state'
 import { configureTextures, preloadAll } from './textures'
 import { Vial } from './Vial'
+import { Molecules3D } from './Molecules3D'
 
 const GROUND_SHADOW = 0.12
 /** Floor shadow: hidden in the navy part of the page and on phones, where it reads as a hard line. */
@@ -23,7 +24,7 @@ const groundOpacity = () => (deepStore.get() || layoutStore.get() === 'phone' ? 
 const approach = (value: number, target: number, rate: number, dt: number) =>
   value + (target - value) * (1 - Math.pow(1 - rate, dt * 60))
 
-function Environment() {
+export function Environment() {
   const { gl, scene } = useThree()
   useEffect(() => {
     const pmrem = new PMREMGenerator(gl)
@@ -40,7 +41,7 @@ function Environment() {
   return null
 }
 
-function KeyLight({ shadowSize }: { shadowSize: number }) {
+export function KeyLight({ shadowSize }: { shadowSize: number }) {
   const ref = useRef<DirectionalLight>(null)
   useLayoutEffect(() => {
     const light = ref.current!
@@ -142,6 +143,8 @@ function Fitter() {
 
 function World({ device, onReady }: { device: DeviceProfile; onReady: () => void }) {
   const gl = useThree((s) => s.gl)
+  const scene = useThree((s) => s.scene)
+  const camera = useThree((s) => s.camera)
   const invalidate = useThree((s) => s.invalidate)
   const ground = useRef<Mesh>(null)
 
@@ -152,6 +155,8 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
     let alive = true
     preloadAll().then(() => {
       if (!alive) return
+      // Compile every shader (box, glass, molecules) before the fade-in, so the first frames don't stall.
+      gl.compile(scene, camera)
       invalidate()
       requestAnimationFrame(onReady)
     })
@@ -170,7 +175,8 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
       invalidate()
     }
     const onVisible = () => !document.hidden && invalidate()
-    const onScroll = () => layoutStore.get() === 'phone' && invalidate()
+    // Phone re-centering and the background molecules both follow the scroll position.
+    const onScroll = () => invalidate()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('pointermove', onPointer, { passive: true })
     document.addEventListener('visibilitychange', onVisible)
@@ -185,7 +191,7 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
       window.removeEventListener('scroll', onScroll)
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [gl, invalidate, device, onReady])
+  }, [gl, scene, camera, invalidate, device, onReady])
 
   const vialRefs = useMemo(
     () => ({
@@ -211,7 +217,8 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
       >
         <mesh ref={ground} rotation-x={-Math.PI / 2} position-y={-1.35} receiveShadow>
           <planeGeometry args={[40, 40]} />
-          <shadowMaterial transparent opacity={groundOpacity()} />
+          {/* No depth write: the invisible floor must not hide the background molecules behind it. */}
+          <shadowMaterial transparent depthWrite={false} opacity={groundOpacity()} />
         </mesh>
         {STRENGTHS.map((k, i) => (
           <Box key={k} strength={k} index={i} />
@@ -221,6 +228,8 @@ function World({ device, onReady }: { device: DeviceProfile; onReady: () => void
           <Vial key={k} strength={k} device={device} register={vialRefs.show[i]} />
         ))}
       </group>
+      {/* Outside the stage: not fitted, not rotated with the box parallax. */}
+      <Molecules3D device={device} />
       <Rig device={device} />
       <Fitter />
     </>

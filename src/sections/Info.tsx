@@ -1,25 +1,97 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { clinicalData, dosingData, t } from '../content'
 import { Specs } from '../components/Specs'
 import { STRENGTH_COLORS } from '../three/constants'
 
+const TOPICS = ['indications', 'dosing', 'onset', 'clinical', 'safety'] as const
+type Topic = (typeof TOPICS)[number]
+const PANELS: Record<Topic, () => JSX.Element> = {
+  indications: Indications,
+  dosing: Dosing,
+  onset: Onset,
+  clinical: Clinical,
+  safety: Safety,
+}
+const fromHash = (): Topic => {
+  const h = window.location.hash.slice(1)
+  return (TOPICS as readonly string[]).includes(h) ? (h as Topic) : 'indications'
+}
+
 /**
- * Medical information for healthcare professionals: indications, dosing, onset, clinical studies, safety.
- *
- * Rendered as one opaque panel inside <main> but NOT as `main > section` and without `.copy` cards,
- * so the 3D scroll keyframes (motion.ts) and the phone 3D fitting (layout.ts) ignore it.
+ * Medical information for healthcare professionals, one topic at a time behind a tab bar.
+ * The URL hash names the open topic (medical/#clinical), so links and the back button work.
  */
-export function MedicalInfo() {
+export function MedicalTabs() {
   const i = t.info
+  const [topic, setTopic] = useState<Topic>(fromHash)
+  const bar = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const onHash = () => setTopic(fromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const open = (next: Topic, focus = false) => {
+    setTopic(next)
+    history.replaceState(null, '', `#${next}`)
+    if (focus) document.getElementById(`tab-${next}`)?.focus()
+    // Bring the tab bar to the top if the reader had scrolled into a long topic.
+    const top = bar.current?.getBoundingClientRect().top ?? 0
+    if (top < 0) bar.current?.scrollIntoView({ block: 'start' })
+  }
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const k = TOPICS.indexOf(topic)
+    const next = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: TOPICS.length - 1 }[e.key]
+    if (next === undefined) return
+    e.preventDefault()
+    open(TOPICS[(next + TOPICS.length) % TOPICS.length], true)
+  }
+
+  // Keep the selected tab visible when the strip scrolls sideways (phones).
+  useEffect(() => {
+    const tab = document.getElementById(`tab-${topic}`)
+    const list = tab?.parentElement
+    if (!tab || !list) return
+    list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2
+  }, [topic])
+
+  const Panel = PANELS[topic]
+  const k = TOPICS.indexOf(topic)
+  const nextTopic = TOPICS[k + 1]
+
   return (
     <div className="info" id="medical">
       <div className="info-inner">
-        <p className="kicker">{i.kicker}</p>
-        <Indications />
-        <Dosing />
-        <Onset />
-        <Clinical />
-        <Safety />
+        <div className="tabs" ref={bar}>
+          <div className="tab-list" role="tablist" aria-label={i.tabsLabel} onKeyDown={onKey}>
+            {TOPICS.map((id, n) => (
+              <button
+                key={id}
+                id={`tab-${id}`}
+                type="button"
+                role="tab"
+                aria-selected={id === topic}
+                aria-controls="topic-panel"
+                tabIndex={id === topic ? 0 : -1}
+                onClick={() => open(id)}
+              >
+                {i.tabs[n]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div id="topic-panel" role="tabpanel" aria-labelledby={`tab-${topic}`} className="tab-panel" key={topic}>
+          <Panel />
+        </div>
+        {nextTopic && (
+          <div className="tab-next">
+            <button type="button" className="btn btn-line" onClick={() => open(nextTopic)}>
+              {i.tabs[k + 1]} <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -27,7 +99,7 @@ export function MedicalInfo() {
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="info-sec" aria-labelledby={`${id}-title`}>
+    <section className="info-sec" aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>{title}</h2>
       {children}
     </section>

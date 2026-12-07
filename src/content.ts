@@ -64,9 +64,8 @@ const en = {
     main: 'Main',
     links: [
       { href: '#products', label: 'Products' },
-      { href: '#indications', label: 'Indications' },
-      { href: '#dosing', label: 'Dosing' },
-      { href: '#clinical', label: 'Clinical data' },
+      { href: 'medical/', label: 'Medical information' },
+      { href: 'about/', label: 'About us' },
     ],
     contact: 'Contact',
     openMenu: 'Open menu',
@@ -88,7 +87,7 @@ const en = {
     pill: 'Clostridium botulinum toxin type A',
     lede: 'Freeze-dried botulinum toxin type A in 150, 300 and 500 unit vials, from Esteline in Yerevan.',
     primary: { href: '#products', label: 'See the products' },
-    secondary: { href: '#contact', label: 'Contact Esteline' },
+    secondary: { href: 'contact/', label: 'Order now' },
     note: 'Prescription-only medicine. The information on this site is for healthcare professionals.',
     cue: 'Scroll to open the box',
   },
@@ -143,6 +142,15 @@ const en = {
     note: 'Keep out of the reach of children. Always follow the package leaflet.',
   },
   info: {
+    meta: {
+      title: 'Medical information | Medport®',
+      description:
+        'Medport® indications, dosing and reconstitution, onset and duration, clinical studies and safety information for healthcare professionals.',
+    },
+    title: 'Medical information',
+    lede: 'Everything a prescriber needs about Medport®, one topic at a time.',
+    tabsLabel: 'Topics',
+    tabs: ['Indications', 'Dosing', 'Onset', 'Clinical data', 'Safety'],
     kicker: 'Medical information for healthcare professionals',
     indications: {
       title: 'Indications',
@@ -260,6 +268,11 @@ const en = {
     ],
   },
   contact: {
+    meta: {
+      title: 'Contact Esteline | Medport®',
+      description: 'Order Medport® or ask about distribution and products. Esteline LLC, Yerevan, Armenia.',
+    },
+    kicker: 'Orders and questions',
     title: 'Contact',
     body: 'For orders, distribution and product questions, get in touch with our team.',
     phoneLabel: 'Phone',
@@ -271,12 +284,10 @@ const en = {
     body: 'We usually reply within one working day.',
     name: 'Full name',
     org: 'Clinic or company',
-    role: 'You are',
-    roles: ['Doctor', 'Clinic or pharmacy', 'Distributor', 'Other'],
     email: 'Email',
     phone: 'Phone (optional)',
     message: 'Message',
-    consent: 'I agree that Esteline may use these details to answer my request.',
+    consent: 'I agree that Esteline may use this information to answer my request.',
     submit: 'Send message',
     sending: 'Sending…',
     sent: 'Thank you. Your message has been sent.',
@@ -284,6 +295,50 @@ const en = {
     error: 'Sorry, the message could not be sent. Please email us at',
     required: 'required',
     subject: 'Website enquiry',
+  },
+  about: {
+    meta: {
+      title: 'About Esteline | Medport®',
+      description:
+        'Esteline LLC is a biotechnology company in Yerevan, Armenia, producing medicines and vaccines since 2007, and the marketing authorization holder for Medport®.',
+    },
+    kicker: 'About us',
+    title: 'Esteline',
+    lede: 'A biotechnology company in Yerevan, producing medicines and vaccines since 2007.',
+    facts: [
+      { value: '2007', label: 'Founded in Yerevan' },
+      { value: 'GMP · GLP', label: 'Quality standards' },
+      { value: '3', label: 'Medport® strengths: 150, 300 and 500 U' },
+      { value: 'Rx', label: 'For healthcare professionals' },
+    ],
+    sections: [
+      {
+        title: 'Who we are',
+        text: [
+          'Esteline LLC is a biotechnology company based in Yerevan, Armenia. Since 2007 we have produced biotechnology medicines and vaccines.',
+          'Esteline holds the marketing authorization for Medport®, a freeze-dried botulinum toxin type A for healthcare professionals.',
+        ],
+      },
+      {
+        title: 'Quality',
+        text: [
+          'Medport® is made in facilities built to GMP and GLP standards, with biosafety requirements in place.',
+          'Every box comes with its own solvent vial and full product information.',
+        ],
+      },
+    ],
+    offerTitle: 'What we offer',
+    offer: [
+      'Medport® in 150, 300 and 500 unit vials',
+      'Product information for doctors and pharmacists',
+      'Supply for clinics, pharmacies and distributors',
+    ],
+    cta: {
+      title: 'Work with us',
+      text: 'For orders, distribution and product questions, contact our team.',
+      order: 'Order now',
+      products: 'See the products',
+    },
   },
   footer: {
     rx: 'Medport® is a prescription-only medicine. Information on this site is intended for healthcare professionals.',
@@ -306,9 +361,8 @@ const hy = {
     main: 'Գլխավոր',
     links: [
       { href: '#products', label: 'Արտադրանք' },
-      { href: '#indications', label: 'Ցուցումներ' },
-      { href: '#dosing', label: 'Դեղաչափ' },
-      { href: '#clinical', label: 'Կլինիկական տվյալներ' },
+      { href: 'medical/', label: 'Բժշկական տեղեկատվություն' },
+      { href: 'about/', label: 'Մեր մասին' },
     ],
     contact: 'Կապ',
     openMenu: 'Բացել ընտրացանկը',
@@ -330,7 +384,7 @@ const hy = {
     pill: 'Clostridium botulinum toxin type A',
     lede: 'Լիոֆիլիզացված A տիպի բոտուլինային տոքսին՝ 150, 300 և 500 միավոր սրվակներով, Esteline-ից, Երևան։',
     primary: { href: '#products', label: 'Տեսնել արտադրանքը' },
-    secondary: { href: '#contact', label: 'Կապ Esteline-ի հետ' },
+    secondary: { href: 'contact/', label: 'Պատվիրել հիմա' },
     note: 'Դեղատոմսով բաց թողնվող դեղ։ Կայքի տեղեկատվությունը նախատեսված է բուժաշխատողների համար։',
     cue: 'Ոլորեք՝ տուփը բացելու համար',
   },
@@ -385,6 +439,15 @@ const hy = {
     note: 'Պահել երեխաների համար անհասանելի վայրում։ Միշտ հետևեք ներդիր թերթիկին։',
   },
   info: {
+    meta: {
+      title: 'Բժշկական տեղեկատվություն | Medport®',
+      description:
+        'Medport®-ի ցուցումները, դեղաչափը, ազդեցության սկիզբը, կլինիկական հետազոտությունները և անվտանգության տեղեկատվությունը բուժաշխատողների համար։',
+    },
+    title: 'Բժշկական տեղեկատվություն',
+    lede: 'Այն ամենը, ինչ բժշկին պետք է իմանալ Medport®-ի մասին՝ թեմա առ թեմա։',
+    tabsLabel: 'Թեմաներ',
+    tabs: ['Ցուցումներ', 'Դեղաչափ', 'Ազդեցություն', 'Կլինիկական տվյալներ', 'Անվտանգություն'],
     kicker: 'Բժշկական տեղեկատվություն բուժաշխատողների համար',
     indications: {
       title: 'Ցուցումներ',
@@ -502,6 +565,11 @@ const hy = {
     ],
   },
   contact: {
+    meta: {
+      title: 'Կապ Esteline-ի հետ | Medport®',
+      description: 'Պատվիրեք Medport® կամ հարցրեք դիստրիբուցիայի և արտադրանքի մասին։ Esteline ՍՊԸ, Երևան։',
+    },
+    kicker: 'Պատվերներ և հարցեր',
     title: 'Կապ',
     body: 'Պատվերների, դիստրիբուցիայի և արտադրանքի վերաբերյալ հարցերի համար կապվեք մեր թիմի հետ։',
     phoneLabel: 'Հեռախոս',
@@ -513,12 +581,10 @@ const hy = {
     body: 'Սովորաբար պատասխանում ենք մեկ աշխատանքային օրվա ընթացքում։',
     name: 'Անուն, ազգանուն',
     org: 'Կլինիկա կամ ընկերություն',
-    role: 'Դուք',
-    roles: ['Բժիշկ', 'Կլինիկա կամ դեղատուն', 'Դիստրիբյուտոր', 'Այլ'],
     email: 'Էլ. փոստ',
     phone: 'Հեռախոս (ըստ ցանկության)',
     message: 'Հաղորդագրություն',
-    consent: 'Համաձայն եմ, որ Esteline-ն օգտագործի այս տվյալները՝ իմ հարցմանը պատասխանելու համար։',
+    consent: 'Համաձայն եմ, որ Esteline-ն օգտագործի այս տեղեկատվությունը՝ իմ հարցմանը պատասխանելու համար։',
     submit: 'Ուղարկել',
     sending: 'Ուղարկվում է…',
     sent: 'Շնորհակալություն։ Ձեր հաղորդագրությունն ուղարկված է։',
@@ -526,6 +592,50 @@ const hy = {
     error: 'Ներողություն, հաղորդագրությունը չհաջողվեց ուղարկել։ Խնդրում ենք գրել',
     required: 'պարտադիր',
     subject: 'Հարցում կայքից',
+  },
+  about: {
+    meta: {
+      title: 'Esteline-ի մասին | Medport®',
+      description:
+        'Esteline ՍՊԸ-ն կենսատեխնոլոգիական ընկերություն է Երևանում, որը 2007 թվականից արտադրում է դեղեր և պատվաստանյութեր և Medport®-ի գրանցման հավաստագրի իրավատերն է։',
+    },
+    kicker: 'Մեր մասին',
+    title: 'Esteline',
+    lede: 'Կենսատեխնոլոգիական ընկերություն Երևանում, որը 2007 թվականից արտադրում է դեղեր և պատվաստանյութեր։',
+    facts: [
+      { value: '2007', label: 'Հիմնադրվել է Երևանում' },
+      { value: 'GMP · GLP', label: 'Որակի ստանդարտներ' },
+      { value: '3', label: 'Medport®-ի չափաբաժիններ՝ 150, 300 և 500 Մ' },
+      { value: 'Rx', label: 'Բուժաշխատողների համար' },
+    ],
+    sections: [
+      {
+        title: 'Ովքեր ենք մենք',
+        text: [
+          'Esteline ՍՊԸ-ն կենսատեխնոլոգիական ընկերություն է Երևանում, Հայաստան։ 2007 թվականից մենք արտադրում ենք կենսատեխնոլոգիական դեղեր և պատվաստանյութեր։',
+          'Esteline-ն Medport®-ի գրանցման հավաստագրի իրավատերն է։ Medport®-ը լիոֆիլիզացված A տիպի բոտուլինային տոքսին է բուժաշխատողների համար։',
+        ],
+      },
+      {
+        title: 'Որակ',
+        text: [
+          'Medport®-ն արտադրվում է GMP և GLP ստանդարտներին համապատասխան հաստատություններում՝ կենսաանվտանգության պահանջների պահպանմամբ։',
+          'Յուրաքանչյուր տուփում կա լուծիչի սրվակ և արտադրանքի ամբողջական տեղեկատվություն։',
+        ],
+      },
+    ],
+    offerTitle: 'Ինչ ենք առաջարկում',
+    offer: [
+      'Medport® 150, 300 և 500 միավոր սրվակներով',
+      'Արտադրանքի տեղեկատվություն բժիշկների և դեղագործների համար',
+      'Մատակարարում կլինիկաների, դեղատների և դիստրիբյուտորների համար',
+    ],
+    cta: {
+      title: 'Համագործակցեք մեզ հետ',
+      text: 'Պատվերների, դիստրիբուցիայի և արտադրանքի վերաբերյալ հարցերի համար կապվեք մեր թիմի հետ։',
+      order: 'Պատվիրել հիմա',
+      products: 'Տեսնել արտադրանքը',
+    },
   },
   footer: {
     rx: 'Medport®-ը դեղատոմսով բաց թողնվող դեղ է։ Կայքի տեղեկատվությունը նախատեսված է բուժաշխատողների համար։',
@@ -546,9 +656,8 @@ const ru = {
     main: 'Главное',
     links: [
       { href: '#products', label: 'Продукты' },
-      { href: '#indications', label: 'Показания' },
-      { href: '#dosing', label: 'Дозирование' },
-      { href: '#clinical', label: 'Клинические данные' },
+      { href: 'medical/', label: 'Медицинская информация' },
+      { href: 'about/', label: 'О нас' },
     ],
     contact: 'Контакты',
     openMenu: 'Открыть меню',
@@ -570,7 +679,7 @@ const ru = {
     pill: 'Clostridium botulinum toxin type A',
     lede: 'Лиофилизированный ботулинический токсин типа A во флаконах по 150, 300 и 500 единиц от Esteline, Ереван.',
     primary: { href: '#products', label: 'Смотреть продукты' },
-    secondary: { href: '#contact', label: 'Связаться с Esteline' },
+    secondary: { href: 'contact/', label: 'Заказать сейчас' },
     note: 'Рецептурный препарат. Информация на сайте предназначена для специалистов здравоохранения.',
     cue: 'Прокрутите, чтобы открыть упаковку',
   },
@@ -625,6 +734,15 @@ const ru = {
     note: 'Хранить в недоступном для детей месте. Всегда следуйте инструкции.',
   },
   info: {
+    meta: {
+      title: 'Медицинская информация | Medport®',
+      description:
+        'Показания, дозирование, начало и длительность действия, клинические исследования и безопасность Medport® для специалистов здравоохранения.',
+    },
+    title: 'Медицинская информация',
+    lede: 'Всё, что нужно врачу о Medport®, по темам.',
+    tabsLabel: 'Темы',
+    tabs: ['Показания', 'Дозирование', 'Действие', 'Клинические данные', 'Безопасность'],
     kicker: 'Медицинская информация для специалистов здравоохранения',
     indications: {
       title: 'Показания',
@@ -742,6 +860,11 @@ const ru = {
     ],
   },
   contact: {
+    meta: {
+      title: 'Контакты Esteline | Medport®',
+      description: 'Закажите Medport® или задайте вопрос о дистрибуции и продукции. ООО «Эстелайн», Ереван.',
+    },
+    kicker: 'Заказы и вопросы',
     title: 'Контакты',
     body: 'По вопросам заказов, дистрибуции и продукции свяжитесь с нашей командой.',
     phoneLabel: 'Телефон',
@@ -753,12 +876,10 @@ const ru = {
     body: 'Обычно мы отвечаем в течение одного рабочего дня.',
     name: 'Имя и фамилия',
     org: 'Клиника или компания',
-    role: 'Вы',
-    roles: ['Врач', 'Клиника или аптека', 'Дистрибьютор', 'Другое'],
     email: 'Эл. почта',
     phone: 'Телефон (необязательно)',
     message: 'Сообщение',
-    consent: 'Я согласен(на), что Esteline может использовать эти данные для ответа на мой запрос.',
+    consent: 'Я согласен(на), что Esteline может использовать эту информацию для ответа на мой запрос.',
     submit: 'Отправить',
     sending: 'Отправка…',
     sent: 'Спасибо. Ваше сообщение отправлено.',
@@ -766,6 +887,50 @@ const ru = {
     error: 'К сожалению, сообщение не удалось отправить. Напишите нам на',
     required: 'обязательно',
     subject: 'Запрос с сайта',
+  },
+  about: {
+    meta: {
+      title: 'О компании Esteline | Medport®',
+      description:
+        'ООО «Эстелайн» — биотехнологическая компания в Ереване, Армения, которая с 2007 года производит лекарственные препараты и вакцины и является держателем регистрационного удостоверения Medport®.',
+    },
+    kicker: 'О нас',
+    title: 'Esteline',
+    lede: 'Биотехнологическая компания в Ереване, производящая лекарственные препараты и вакцины с 2007 года.',
+    facts: [
+      { value: '2007', label: 'Основана в Ереване' },
+      { value: 'GMP · GLP', label: 'Стандарты качества' },
+      { value: '3', label: 'Дозировки Medport®: 150, 300 и 500 ЕД' },
+      { value: 'Rx', label: 'Для специалистов здравоохранения' },
+    ],
+    sections: [
+      {
+        title: 'Кто мы',
+        text: [
+          'ООО «Эстелайн» — биотехнологическая компания из Еревана, Армения. С 2007 года мы производим биотехнологические лекарственные препараты и вакцины.',
+          'Esteline является держателем регистрационного удостоверения Medport® — лиофилизированного ботулинического токсина типа A для специалистов здравоохранения.',
+        ],
+      },
+      {
+        title: 'Качество',
+        text: [
+          'Medport® производится на предприятиях, соответствующих стандартам GMP и GLP, с соблюдением требований биобезопасности.',
+          'В каждой упаковке есть флакон с растворителем и полная информация о препарате.',
+        ],
+      },
+    ],
+    offerTitle: 'Что мы предлагаем',
+    offer: [
+      'Medport® во флаконах по 150, 300 и 500 единиц',
+      'Информация о препарате для врачей и фармацевтов',
+      'Поставки для клиник, аптек и дистрибьюторов',
+    ],
+    cta: {
+      title: 'Сотрудничество',
+      text: 'По вопросам заказов, дистрибуции и продукции свяжитесь с нашей командой.',
+      order: 'Заказать сейчас',
+      products: 'Смотреть продукты',
+    },
   },
   footer: {
     rx: 'Medport® — рецептурный препарат. Информация на сайте предназначена для специалистов здравоохранения.',
@@ -798,6 +963,23 @@ function detectLocale(): Locale {
 }
 
 export const locale: Locale = detectLocale()
+
+/** Pages: the 3D product page (home) plus sub-pages at <lang>/<page>/. */
+export const SUBPAGES = ['about', 'medical', 'contact'] as const
+export type Page = 'home' | (typeof SUBPAGES)[number]
+function detectPage(): Page {
+  if (typeof window === 'undefined') return 'home'
+  const rest = window.location.pathname.slice(import.meta.env.BASE_URL.length + localePath(locale).length).replace(/\/$/, '')
+  return (SUBPAGES as readonly string[]).includes(rest) ? (rest as Page) : 'home'
+}
+export const page: Page = detectPage()
+/** Path of a page in the current language, e.g. '/hy/about/'. */
+export const pageHref = (p: Page, l: Locale = locale) => `${import.meta.env.BASE_URL}${localePath(l)}${p === 'home' ? '' : `${p}/`}`
+/** Whether a nav href ('about/', 'medical/') points at the current page. */
+export const isCurrent = (href: string) => page !== 'home' && href === `${page}/`
+/** A nav href from content ('#products' or 'about/') resolved for the current page and language. */
+export const navHref = (href: string) =>
+  href.startsWith('#') ? (page === 'home' ? href : `${pageHref('home')}${href}`) : `${import.meta.env.BASE_URL}${localePath(locale)}${href}`
 
 /** Copy for the active language. */
 export const t: Dictionary = dictionaries[locale]

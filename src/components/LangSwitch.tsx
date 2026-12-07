@@ -1,8 +1,8 @@
-import { locale, LOCALE_LABELS, LOCALES, localePath, t } from '../content'
+import { locale, LOCALE_LABELS, LOCALES, page, pageHref, t } from '../content'
 
 /** Links to the same page in each language. Switching reloads the page in the new language. */
 export function LangSwitch({ className }: { className?: string }) {
-  const href = (l: (typeof LOCALES)[number]) => `${import.meta.env.BASE_URL}${localePath(l)}${window.location.hash}`
+  const href = (l: (typeof LOCALES)[number]) => `${pageHref(page, l)}${window.location.hash}`
   return (
     <nav className={`lang${className ? ` ${className}` : ''}`} aria-label={t.nav.language}>
       {LOCALES.map((l) => (
@@ -34,7 +34,7 @@ export function LangSelect({ className }: { className?: string }) {
         value={locale}
         onChange={(e) => {
           const l = e.target.value as (typeof LOCALES)[number]
-          window.location.href = `${import.meta.env.BASE_URL}${localePath(l)}${window.location.hash}`
+          window.location.href = `${pageHref(page, l)}${window.location.hash}`
         }}
       >
         {LOCALES.map((l) => (

@@ -1,6 +1,6 @@
 import { Euler, MathUtils, Quaternion, Vector3, type Group, type Object3D } from 'three'
 import { FLAP_OPEN, H, VR } from './constants'
-import { CAROUSEL, OPEN, ROW_DESKTOP, type Pose } from './keyframes'
+import { CAROUSEL, LABEL_FRONT, OPEN, ROW_DESKTOP, type Pose } from './keyframes'
 import type { Kind } from '../lib/layout'
 
 /** Scene objects the pose code drives; filled in by ref callbacks as components mount. */
@@ -39,7 +39,13 @@ const LYING = new Quaternion().setFromEuler(new Euler(0, 0, -Math.PI / 2))
 /** Height of a lying vial's axis above the box center (resting on the floor). */
 const VIAL_FLOOR = -H / 2 + VR + 0.02
 
+/** Product viewer: once out of the box, the vial stands up, rising and stepping toward the camera. */
+const STAND_RISE = 0.36
+/** Slight forward tilt of the standing vial so the cap reads, like the hero vial. */
+const STAND_TILT = 0.06
+
 const pA = new Vector3()
+const pS = new Vector3()
 const pB = new Vector3()
 const qA = new Quaternion()
 const qB = new Quaternion()
@@ -99,13 +105,20 @@ export function poseScene({ S, sel, open, spin, car, float, kind }: PoseInput) {
     placeBox(box, x, y, z, rx, ry, i === 2 ? S.mrz : 0, s, lift)
     refs.flaps[i]!.rotation.z = Math.max(i === 2 ? S.flap : 0, o) * FLAP_OPEN
 
-    // Product viewer: this box's vial slides out of the opened end.
+    // Product viewer: this box's vial slides out of the opened end lying down (first half of `o`),
+    // then stands up vertically beside the box (second half). Turning spins it upright on its own axis.
     const sv = refs.showVials[i]!
     if (o > 0.004 && box.visible) {
       box.updateMatrix()
-      sv.position.set(o * o3.slide, VIAL_FLOOR + 0.08 * Math.sin(o * Math.PI), 0).applyMatrix4(box.matrix)
-      sv.quaternion.copy(box.quaternion).multiply(LYING)
-      sv.scale.setScalar(box.scale.x)
+      const slide = MathUtils.smoothstep(o, 0, 0.55)
+      const stand = MathUtils.smoothstep(o, 0.45, 1)
+      const sc = box.scale.x
+      pS.set(slide * o3.slide, VIAL_FLOOR + 0.08 * Math.sin(slide * Math.PI), 0).applyMatrix4(box.matrix)
+      sv.position.set(pS.x + o3.standX * sc * stand, pS.y + STAND_RISE * sc * stand, pS.z + o3.standZ * sc * stand)
+      qA.copy(box.quaternion).multiply(LYING)
+      qB.setFromEuler(eB.set(STAND_TILT, LABEL_FRONT + spin * w, 0))
+      sv.quaternion.slerpQuaternions(qA, qB, stand)
+      sv.scale.setScalar(sc)
       sv.visible = true
     } else {
       sv.visible = false

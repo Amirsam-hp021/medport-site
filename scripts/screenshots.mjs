@@ -12,9 +12,9 @@ const SIZES = [
   { name: '844x390', width: 844, height: 390, mobile: true },
   { name: '1440x900', width: 1440, height: 900, mobile: false },
 ]
-const SECTIONS = ['top', 'inside', 'vial', 'products', 'handling', 'indications', 'dosing', 'onset', 'clinical', 'safety', 'company', 'contact', 'write']
+const SECTIONS = ['top', 'inside', 'vial', 'products', 'handling', 'company', 'contact']
 /** Extra pass per language at two sizes: gate + a few sections. */
-const LOCALE_PASS = { locales: ['hy', 'ru'], sizes: ['390x844', '1440x900'], sections: ['top', 'products', 'indications', 'clinical', 'write'] }
+const LOCALE_PASS = { locales: ['hy', 'ru'], sizes: ['390x844', '1440x900'], sections: ['top', 'products', 'contact'] }
 
 const server = await preview({ preview: { port: 4321, strictPort: true } })
 const base = 'http://localhost:4321/'
@@ -106,6 +106,43 @@ for (const loc of LOCALE_PASS.locales) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     if (overflow > 0) problems.push(`${loc} ${size.name}: horizontal overflow of ${overflow}px`)
     await page.close()
+  }
+}
+
+// Sub-pages in every language at a phone and a desktop size: top and bottom.
+// The medical page is shot once per tab (the hash picks the tab).
+const SUBPAGES = [
+  ['about', ['']],
+  ['medical', ['#indications', '#dosing', '#onset', '#clinical', '#safety']],
+  ['contact', ['']],
+]
+for (const [name, hashes] of SUBPAGES) {
+  for (const loc of ['', 'hy/', 'ru/']) {
+    for (const sizeName of ['390x844', '1440x900']) {
+      const size = SIZES.find((x) => x.name === sizeName)
+      const dir = `screenshots/${name}/${loc || 'en/'}${size.name}`
+      await mkdir(dir, { recursive: true })
+      const page = await browser.newPage({
+        viewport: { width: size.width, height: size.height },
+        deviceScaleFactor: size.mobile ? 2 : 1,
+        isMobile: size.mobile,
+        hasTouch: size.mobile,
+      })
+      page.on('pageerror', (e) => problems.push(`${name} ${loc} ${size.name} error: ${e.message}`))
+      await page.addInitScript(() => localStorage.setItem('medport-hcp-confirmed', '1'))
+      for (const [i, hash] of hashes.entries()) {
+        const tag = `${String(i + 1).padStart(2, '0')}${hash ? `-${hash.slice(1)}` : ''}`
+        await page.goto(`${base}${loc}${name}/${hash}`, { waitUntil: 'networkidle' })
+        await page.waitForTimeout(i === 0 ? 2500 : 900)
+        await page.screenshot({ path: `${dir}/${tag}-top.png` })
+        await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+        await page.waitForTimeout(700)
+        await page.screenshot({ path: `${dir}/${tag}-bottom.png` })
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+        if (overflow > 0) problems.push(`${name}${hash} ${loc} ${size.name}: horizontal overflow of ${overflow}px`)
+      }
+      await page.close()
+    }
   }
 }
 

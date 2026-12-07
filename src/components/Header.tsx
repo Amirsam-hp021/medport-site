@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { t } from '../content'
+import { isCurrent, navHref, page, pageHref, t } from '../content'
 import { MQ } from '../lib/layout'
 import { Icon } from './Icons'
 import { LangSelect, LangSwitch } from './LangSwitch'
@@ -61,12 +61,14 @@ export function Header() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
       <div className="bar">
-        <a href="#top" className="logo" aria-label={t.nav.home} onClick={close} />
+        <a href={page === 'home' ? '#top' : pageHref('home')} className="logo" aria-label={t.nav.home} onClick={close} />
         <nav className="nav-desktop" aria-label={t.nav.main}>
           <ul>
             {t.nav.links.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a href={navHref(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                  {l.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -74,7 +76,7 @@ export function Header() {
         <div className="bar-actions">
           <LangSwitch className="only-desktop" />
           <LangSelect className="only-compact" />
-          <a className="btn btn-line btn-small header-contact" href="#contact">
+          <a className="btn btn-line btn-small header-contact" aria-current={page === 'contact' ? 'page' : undefined} href={navHref('contact/')}>
             {t.nav.contact}
           </a>
           <button
@@ -95,14 +97,14 @@ export function Header() {
           <ul>
             {t.nav.links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={close}>
+                <a href={navHref(l.href)} onClick={close} aria-current={isCurrent(l.href) ? 'page' : undefined}>
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <a className="btn btn-solid" href="#contact" onClick={close}>
+        <a className="btn btn-solid" href={navHref('contact/')} onClick={close}>
           {t.nav.contact}
         </a>
         <LangSwitch className="lang-big" />

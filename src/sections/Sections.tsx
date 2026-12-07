@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { site, t } from '../content'
+import { navHref, site, t } from '../content'
 import { Icon, type IconName } from '../components/Icons'
 import { Specs, type SpecList } from '../components/Specs'
 
@@ -39,7 +39,7 @@ export function Hero() {
           <a className="btn btn-solid" href={h.primary.href}>
             {h.primary.label}
           </a>
-          <a className="btn btn-line" href={h.secondary.href}>
+          <a className="btn btn-line" href={navHref(h.secondary.href)}>
             {h.secondary.label}
           </a>
         </div>
@@ -105,7 +105,7 @@ export function Contact() {
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </address>
         <div className="actions">
-          <a className="btn btn-solid" href="#write">
+          <a className="btn btn-solid" href={navHref('contact/')}>
             {c.write}
           </a>
         </div>

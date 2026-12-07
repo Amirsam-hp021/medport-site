@@ -20,7 +20,6 @@ export function ContactForm() {
     const lines = [
       `${f.name}: ${data.name}`,
       `${f.org}: ${data.org || '—'}`,
-      `${f.role}: ${data.role}`,
       `${f.email}: ${data.email}`,
       `${f.phone}: ${data.phone || '—'}`,
       '',
@@ -44,7 +43,6 @@ export function ContactForm() {
           subject: `${f.subject} (${locale.toUpperCase()})`,
           name: data.name,
           organization: data.org,
-          role: data.role,
           email: data.email,
           phone: data.phone,
           message: data.message,
@@ -65,6 +63,21 @@ export function ContactForm() {
         <div className="form-intro">
           <h2 id="write-title">{f.title}</h2>
           <p>{f.body}</p>
+          <address className="form-address">
+            {site.company}
+            {site.address.map((line) => (
+              <span key={line}>
+                <br />
+                {line}
+              </span>
+            ))}
+            <br />
+            <span className="sr-only">{t.contact.phoneLabel}: </span>
+            <a href={site.phone.href}>{site.phone.display}</a>
+            <br />
+            <span className="sr-only">{t.contact.emailLabel}: </span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </address>
         </div>
         <form className="contact-form" onSubmit={onSubmit} aria-labelledby="write-title">
           <div className="field">
@@ -76,14 +89,6 @@ export function ContactForm() {
           <div className="field">
             <label htmlFor="cf-org">{f.org}</label>
             <input id="cf-org" name="org" autoComplete="organization" />
-          </div>
-          <div className="field">
-            <label htmlFor="cf-role">{f.role}</label>
-            <select id="cf-role" name="role" defaultValue={f.roles[0]}>
-              {f.roles.map((r) => (
-                <option key={r}>{r}</option>
-              ))}
-            </select>
           </div>
           <div className="field">
             <label htmlFor="cf-email">

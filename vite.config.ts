@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { DEFAULT_LOCALE, dictionaries, LOCALES, localePath, site } from './src/content'
+import { DEFAULT_LOCALE, dictionaries, LOCALES, localePath, site, SUBPAGES } from './src/content'
 
 const root = __dirname
 const LOGO = resolve(root, 'public/textures/esteline-logo-mask.png')
@@ -55,20 +55,39 @@ function siteMeta(base: string): Plugin {
       const file = resolve(outDir, 'index.html')
       if (!existsSync(file)) return
       const html = readFileSync(file, 'utf8')
+      const home = abs('')
       for (const l of LOCALES) {
-        if (l === DEFAULT_LOCALE) continue
         const d = dictionaries[l]
-        const swap: [string, string][] = [
+        const lp = localePath(l)
+        // Home page per language (the default language's home is index.html itself).
+        const swapHome: [string, string][] = [
           [`<html lang="${DEFAULT_LOCALE}"`, `<html lang="${l}"`],
           [escape(t.meta.title), escape(d.meta.title)],
           [escape(t.meta.description), escape(d.meta.description)],
           [escape(t.meta.ogImageAlt), escape(d.meta.ogImageAlt)],
-          [`property="og:url" content="${escape(abs(''))}"`, `property="og:url" content="${escape(abs(localePath(l)))}"`],
-          [`rel="canonical" href="${escape(abs(''))}"`, `rel="canonical" href="${escape(abs(localePath(l)))}"`],
+          [`property="og:url" content="${escape(home)}"`, `property="og:url" content="${escape(abs(lp))}"`],
+          [`rel="canonical" href="${escape(home)}"`, `rel="canonical" href="${escape(abs(lp))}"`],
         ]
-        const out = swap.reduce((h, [from, to]) => h.split(from).join(to), html)
-        mkdirSync(resolve(outDir, l), { recursive: true })
-        writeFileSync(resolve(outDir, l, 'index.html'), out)
+        const localized = swapHome.reduce((h, [from, to]) => h.split(from).join(to), html)
+        if (l !== DEFAULT_LOCALE) write(lp, localized)
+
+        // Sub-pages: same shell, the page's own title/description, and every URL pointing at its variant.
+        const metas = { about: d.about.meta, medical: d.info.meta, contact: d.contact.meta }
+        for (const p of SUBPAGES) {
+          const m = metas[p]
+          let sub = localized
+            .split(escape(d.meta.title)).join(escape(m.title))
+            .split(escape(d.meta.description)).join(escape(m.description))
+          for (const x of [...LOCALES].sort((a, b) => localePath(b).length - localePath(a).length)) {
+            sub = sub.split(`href="${escape(abs(localePath(x)))}"`).join(`href="${escape(abs(`${localePath(x)}${p}/`))}"`)
+          }
+          sub = sub.split(`content="${escape(abs(lp))}"`).join(`content="${escape(abs(`${lp}${p}/`))}"`)
+          write(`${lp}${p}/`, sub)
+        }
+      }
+      function write(dir: string, content: string) {
+        mkdirSync(resolve(outDir, dir), { recursive: true })
+        writeFileSync(resolve(outDir, dir, 'index.html'), content)
       }
     },
     configureServer(server) {

@@ -22,7 +22,10 @@ After visual changes, run `npm run build && npm run shots` and look at the scree
 - **Breakpoints**: `src/lib/layout.ts` `MQ` and the matching media queries in `src/styles/global.css`. Change both together.
 - **Textures**: `public/textures/<150|300|500>_<front|top|bottom|right|left|inside|label>.jpg`, plus `esteline-logo-mask.png` (CSS mask logo and generated favicon).
 - **Languages**: locale comes from the URL (`/`, `/hy/`, `/ru/`), see `detectLocale()` in `content.ts`. Switching reloads the page. The build plugin in `vite.config.ts` writes `dist/hy/index.html` and `dist/ru/index.html` with translated meta tags and hreflang links.
-- **Medical info** (`src/sections/Info.tsx`) and the **contact form** (`src/sections/ContactForm.tsx`) are opaque panels inside `<main>` but not `main > section` and without `.copy`, so the 3D keyframes and phone fitting ignore them. Keep it that way, or the keyframe indexes shift.
+- **Pages**: home (`App.tsx`, the 3D product story) plus sub-pages `about/`, `medical/`, `contact/` (`src/pages/`, listed in `SUBPAGES` in `content.ts`). Sub-pages share `PageShell` (glass molecules, header, footer, gate). The build plugin writes `<lang>/<page>/index.html` with each page's meta (`about.meta`, `info.meta`, `contact.meta`). Adding a page: add it to `SUBPAGES`, give it a `meta`, add it to the `metas` map in `vite.config.ts` and to `PAGES` in `main.tsx`.
+- **Medical information** (`src/sections/Info.tsx`, `MedicalTabs`) shows one topic at a time; the URL hash picks the tab (`medical/#clinical`). The **contact form** (`src/sections/ContactForm.tsx`) lives on the Contact page.
+- Every `main > section` on the home page is a 3D keyframe, in order. Don't add or remove home sections without updating `keyframes.ts`.
+- **Background molecules**: `src/three/Molecules3D.tsx` (3D glass, outside the fitted stage, per-layout anchors in screen coordinates). `src/components/Molecules.tsx` is the flat SVG fallback, shown only when WebGL is unavailable. The floor `shadowMaterial` has `depthWrite={false}` so it does not hide them.
 - **HCP gate**: `src/components/HcpGate.tsx`, answer stored in localStorage `medport-hcp-confirmed`.
 - Reference prototype (visual/motion source of truth): `medport-assets/reference/prototype.html`.
 

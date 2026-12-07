@@ -1,11 +1,10 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { Header } from './components/Header'
 import { HcpGate } from './components/HcpGate'
+import { Molecules } from './components/Molecules'
 import { StaticBox } from './components/StaticBox'
 import { glStatus, hasWebGL } from './lib/device'
 import { useStore } from './lib/store'
-import { ContactForm } from './sections/ContactForm'
-import { MedicalInfo } from './sections/Info'
 import { ProductViewer } from './sections/ProductViewer'
 import { Company, Contact, Footer, Handling, Hero, Inside, VialStory } from './sections/Sections'
 
@@ -72,6 +71,8 @@ export default function App() {
     <>
       {/* Measures the small viewport height and safe areas for the 3D layout. */}
       <div id="vp-probe" aria-hidden="true" />
+      {/* Flat SVG molecules only when there is no 3D; otherwise Molecules3D draws them in the scene. */}
+      {status === 'unavailable' && <Molecules />}
       {mount3d && status !== 'unavailable' && (
         <GlBoundary>
           <Suspense fallback={null}>
@@ -87,11 +88,8 @@ export default function App() {
         <VialStory />
         <ProductViewer />
         <Handling />
-        {/* Not a `main > section`: the 3D keyframes skip it (see Info.tsx). */}
-        <MedicalInfo />
         <Company />
         <Contact />
-        <ContactForm />
       </main>
       <Footer />
       <HcpGate />

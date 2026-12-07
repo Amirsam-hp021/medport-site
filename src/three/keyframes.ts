@@ -29,7 +29,7 @@ const base: Pose = {
 }
 
 /** Vial rotation that turns the text part of the label toward the camera. */
-const LABEL_FRONT = 0.72
+export const LABEL_FRONT = 0.72
 /** Hero vial parked above the frame once it has been shown. */
 const vialAway = { vfree: 1, vx: 0.25, vy: 2.6, vz: -1, vry: -4, vs: 0 }
 
@@ -47,10 +47,12 @@ export const CAROUSEL = { spacing: 3.2, rx: 0.14, ry: -0.35, turn: 0.5, s: 1.0, 
 export const OPEN: Record<Kind, {
   x: number; y: number; z: number; rx: number; ry: number
   grow: number; slide: number; back: number; shrink: number; lift: boolean
+  /** Where the vial stands once out of the box: extra screen-right and toward-camera offset. */
+  standX: number; standZ: number
 }> = {
-  desktop: { x: -0.95, y: -0.1, z: 0.3, rx: 0.26, ry: -0.95, grow: 0.22, slide: W / 2 + 0.9, back: 1.6, shrink: 0.3, lift: true },
+  desktop: { x: -0.95, y: -0.1, z: 0.3, rx: 0.26, ry: -0.95, grow: 0.22, slide: W / 2 + 0.9, back: 1.6, shrink: 0.3, lift: true, standX: 0.15, standZ: 0.25 },
   // Narrow screens: box shifts further left and the vial slides out less so both fit the width.
-  compact: { x: -0.7, y: -0.1, z: 0.2, rx: 0.26, ry: -0.95, grow: 0.1, slide: W / 2 + 0.55, back: 0, shrink: 0, lift: false },
+  compact: { x: -0.7, y: -0.1, z: 0.2, rx: 0.26, ry: -0.95, grow: 0.1, slide: W / 2 + 0.55, back: 0, shrink: 0, lift: false, standX: 0.6, standZ: 0.45 },
 }
 
 /** Keyframes, one per section: hero, inside, vial, products, handling, company, contact. */
