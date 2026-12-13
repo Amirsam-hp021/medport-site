@@ -8,3 +8,4 @@ screenshots
 *.pdf
 *.zip
 WhatsApp Image*
+!public/guide/*.pdf
