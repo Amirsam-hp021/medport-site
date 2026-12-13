@@ -113,7 +113,7 @@ for (const loc of LOCALE_PASS.locales) {
 // The medical page is shot once per tab (the hash picks the tab).
 const SUBPAGES = [
   ['about', ['']],
-  ['medical', ['#indications', '#dosing', '#onset', '#clinical', '#safety']],
+  ['medical', ['#overview', '#prepare', '#area-01', '#area-14', '#area-16', '#dosing', '#safety']],
   ['contact', ['']],
 ]
 for (const [name, hashes] of SUBPAGES) {
@@ -134,6 +134,9 @@ for (const [name, hashes] of SUBPAGES) {
         const tag = `${String(i + 1).padStart(2, '0')}${hash ? `-${hash.slice(1)}` : ''}`
         await page.goto(`${base}${loc}${name}/${hash}`, { waitUntil: 'networkidle' })
         await page.waitForTimeout(i === 0 ? 2500 : 900)
+        // Same-page hash changes keep the scroll position: start each tab at the tab bar.
+        if (hash) await page.evaluate(() => document.querySelector('#medical')?.scrollIntoView({ block: 'start', behavior: 'instant' }))
+        await page.waitForTimeout(300)
         await page.screenshot({ path: `${dir}/${tag}-top.png` })
         await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
         await page.waitForTimeout(700)

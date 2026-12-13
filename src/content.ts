@@ -2,7 +2,6 @@
  * All text on the site lives here.
  *
  * - `site` holds facts that are the same in every language (address, phone, email, URLs).
- * - `clinicalData` holds the study numbers (language-independent); labels are in the dictionaries.
  * - `dictionaries` holds the copy per language: `en`, `hy` (Armenian), `ru` (Russian).
  *   `satisfies Dictionary` makes TypeScript flag any missing key.
  * - The language comes from the URL: `/` = English, `/hy/` = Armenian, `/ru/` = Russian.
@@ -28,35 +27,11 @@ export const site = {
   form: { endpoint: '', accessKey: '' },
 } as const
 
-/** Phase III trial vs Dysport®: responders (%) by day, and adverse effects (% of patients). */
-export const clinicalData = {
-  days: [30, 60, 90, 120],
-  medport: [85.45, 80, 80, 65.57],
-  dysport: [85.68, 84.12, 80.92, 68.86],
-  /** [Medport %, Dysport %], same order as `clinical.phase3.safetyRows`. */
-  adverse: [
-    [8.15, 8.57],
-    [2.22, 1.9],
-    [2.96, 2.86],
-    [1.48, 1.9],
-    [1.48, 2.86],
-    [0.74, 0],
-  ],
-  pValue: '0.91',
-} as const
-
-/** Reconstitution table, same order in every language. */
-export const dosingData = [
-  { strength: '500', solvent: 2.5, conc: 20 },
-  { strength: '300', solvent: 1.5, conc: 20 },
-  { strength: '150', solvent: 1, conc: 15 },
-] as const
-
 const en = {
   meta: {
     title: 'Medport® botulinum toxin type A | Esteline',
     description:
-      'Medport® is a freeze-dried botulinum toxin type A in 150, 300 and 500 unit vials from Esteline LLC, Yerevan, Armenia. Indications, dosing, clinical data and safety information for healthcare professionals.',
+      'Medport® is a freeze-dried botulinum toxin type A in 150, 300 and 500 unit vials from Esteline LLC, Yerevan, Armenia. Clinical guide with injection maps, doses and safety information for healthcare professionals.',
     ogImageAlt: 'The Medport® 500 box',
   },
   nav: {
@@ -145,117 +120,7 @@ const en = {
     meta: {
       title: 'Medical information | Medport®',
       description:
-        'Medport® indications, dosing and reconstitution, onset and duration, clinical studies and safety information for healthcare professionals.',
-    },
-    title: 'Medical information',
-    lede: 'Everything a prescriber needs about Medport®, one topic at a time.',
-    tabsLabel: 'Topics',
-    tabs: ['Indications', 'Dosing', 'Onset', 'Clinical data', 'Safety'],
-    kicker: 'Medical information for healthcare professionals',
-    indications: {
-      title: 'Indications',
-      body: 'Medport® is an acetylcholine release inhibitor and neuromuscular blocking agent, used to treat disorders caused by muscle spasm.',
-      groups: [
-        { title: 'Aesthetics', items: ['Glabellar lines'] },
-        {
-          title: 'Neurology',
-          items: [
-            'Cervical dystonia',
-            'Blepharospasm and hemifacial spasm',
-            'Upper limb spasticity: flexed elbow, clenched fist, flexed wrist',
-            'Lower limb spasticity: equinovarus foot, plantar flexed foot and ankle, flexed toes',
-          ],
-        },
-        { title: 'Dermatology and urology', items: ['Primary hyperhidrosis', 'Urinary incontinence'] },
-      ],
-      mechanismTitle: 'Mechanism of action',
-      mechanism:
-        'Botulinum toxin type A blocks cholinergic transmission at the neuromuscular junction by preventing the release of acetylcholine. It binds rapidly and with high affinity to the presynaptic nerve membrane. At therapeutic doses, intramuscular injection produces a partial chemical denervation and a localized reduction in muscle activity.',
-    },
-    dosing: {
-      title: 'Dosage and administration',
-      body: 'Reconstitute each vial with preservative-free sodium chloride 0.9%. Volumes and final concentrations recommended by the manufacturer:',
-      cols: ['Presentation', 'Solvent per vial', 'Final concentration'],
-      ml: 'mL',
-      per: 'U / 0.1 mL',
-    },
-    onset: {
-      title: 'Onset and duration',
-      body: 'The effect begins about 1 week after injection and reaches its peak at about 4 weeks. It lasts about 4–6 months.',
-      steps: [
-        { when: 'Day 1', text: 'Injection' },
-        { when: 'Week 1', text: 'Effect begins' },
-        { when: 'Weeks 2–3', text: 'Follow-up visit to evaluate the result' },
-        { when: 'Week 4', text: 'Peak effect' },
-        { when: 'Week 12+', text: 'Another dose can be given if needed' },
-      ],
-    },
-    clinical: {
-      title: 'Clinical studies',
-      body: 'Botulinum toxin type A in this formulation was studied in preclinical, phase I/II and phase III trials at Razi Hospital, a dermatology reference hospital.',
-      phase3: {
-        title: 'Phase III: glabellar lines, compared with Dysport®',
-        text: 'Double-blind, randomized, comparative trial, June–September 2013. Patients with moderate to severe glabellar lines received 50 units of Medport® or Dysport® (abobotulinumtoxinA) as 5 injections of 10 units into the procerus and corrugator muscles.',
-        facts: [
-          ['Patients', '301 screened, 262 enrolled (127 Medport®, 135 Dysport®)'],
-          ['Mean age', '38 ± 8.9 years (Medport®), 40 ± 9.7 years (Dysport®); about 81% women'],
-          ['Responder', 'Improvement of at least 2 grades on both investigator and patient assessment'],
-        ],
-        chartTitle: 'Responders by day after injection',
-        day: 'Day',
-        legend: ['Medport®', 'Dysport®'],
-        safetyTitle: 'Adverse effects (% of patients)',
-        safetyCols: ['Adverse effect', 'Medport®', 'Dysport®'],
-        safetyRows: [
-          'Headache',
-          'Drowsiness',
-          'Drooping eyelids',
-          'Rhinorrhea',
-          'Headache with rhinorrhea',
-          'Headache with drooping eyelids',
-        ],
-        pValue: 'P value',
-        conclusion:
-          'At 50 units, Medport® was as effective and as safe as Dysport®. Side effects were mild and transient and needed no treatment.',
-      },
-      phase12: {
-        title: 'Phase I/II: healthy volunteers',
-        text: 'Safety and efficacy of intramuscular injection at 10, 20, 40 and 60 units, 3 to 5 injection sites, assessed on the Glabellar Line Severity Scale (registration IRCT201201154536N2).',
-        points: [
-          'A therapeutic effect was seen at all four doses. The effect was dose-dependent, with the most complete response at 60 units.',
-          'No serious adverse events. Reported events (1 headache, 1 injection-site pain in 12 subjects) were transient.',
-        ],
-      },
-      preclinical: {
-        title: 'Preclinical study',
-        text: 'Efficacy and safety after parenteral administration in rabbits (3 groups) and rats (6 groups) raised no concern for studies in humans.',
-      },
-    },
-    safety: {
-      title: 'Safety information',
-      contraTitle: 'Contraindications',
-      contra: [
-        'Known allergy to any botulinum toxin product, such as Myobloc®, Dysport® or Botox®',
-        'Allergy to cow’s milk protein or to any component of Medport®',
-        'Neuromuscular, cardiac or pulmonary disorders',
-        'Infection at the proposed injection site',
-      ],
-      populationsTitle: 'Use in specific populations',
-      populations: [
-        {
-          title: 'Pregnancy',
-          text: 'There are no adequate studies in pregnant women. Use only if the potential benefit justifies the potential risk to the fetus.',
-        },
-        {
-          title: 'Breastfeeding',
-          text: 'There are no data on the presence of botulinum toxin in human milk, or on its effects on the breastfed child or on milk production.',
-        },
-        {
-          title: 'Children',
-          text: 'Not recommended under 18 years for cervical dystonia, glabellar lines, blepharospasm, hemifacial spasm, primary hyperhidrosis and urinary incontinence, or under 2 years for limb spasticity.',
-        },
-      ],
-      note: 'This summary does not replace the package leaflet. Read the full prescribing information before use.',
+        'Medport® clinical guide for physicians: injection maps, doses and technique for the face, neck, hyperhidrosis and migraine, with preparation and safety information.',
     },
   },
   company: {
@@ -353,7 +218,7 @@ const hy = {
   meta: {
     title: 'Medport® A տիպի բոտուլինային տոքսին | Esteline',
     description:
-      'Medport®-ը լիոֆիլիզացված A տիպի բոտուլինային տոքսին է՝ 150, 300 և 500 միավոր սրվակներով, Esteline ՍՊԸ, Երևան։ Ցուցումներ, դեղաչափ, կլինիկական տվյալներ և անվտանգության տեղեկատվություն բուժաշխատողների համար։',
+      'Medport®-ը լիոֆիլիզացված A տիպի բոտուլինային տոքսին է՝ 150, 300 և 500 միավոր սրվակներով, Esteline ՍՊԸ, Երևան։ Կլինիկական ուղեցույց՝ ներարկման քարտեզներով, դեղաչափերով և անվտանգության տեղեկատվությամբ բուժաշխատողների համար։',
     ogImageAlt: 'Medport® 500 տուփը',
   },
   nav: {
@@ -442,117 +307,7 @@ const hy = {
     meta: {
       title: 'Բժշկական տեղեկատվություն | Medport®',
       description:
-        'Medport®-ի ցուցումները, դեղաչափը, ազդեցության սկիզբը, կլինիկական հետազոտությունները և անվտանգության տեղեկատվությունը բուժաշխատողների համար։',
-    },
-    title: 'Բժշկական տեղեկատվություն',
-    lede: 'Այն ամենը, ինչ բժշկին պետք է իմանալ Medport®-ի մասին՝ թեմա առ թեմա։',
-    tabsLabel: 'Թեմաներ',
-    tabs: ['Ցուցումներ', 'Դեղաչափ', 'Ազդեցություն', 'Կլինիկական տվյալներ', 'Անվտանգություն'],
-    kicker: 'Բժշկական տեղեկատվություն բուժաշխատողների համար',
-    indications: {
-      title: 'Ցուցումներ',
-      body: 'Medport®-ը ացետիլխոլինի արտազատման արգելակիչ և նյարդամկանային փոխանցումը շրջափակող միջոց է, որն օգտագործվում է մկանային սպազմով պայմանավորված խանգարումների բուժման համար։',
-      groups: [
-        { title: 'Գեղագիտական բժշկություն', items: ['Միջհոնքային կնճիռներ'] },
-        {
-          title: 'Նյարդաբանություն',
-          items: [
-            'Պարանոցային դիստոնիա',
-            'Բլեֆարոսպազմ և կիսադեմային սպազմ',
-            'Վերին վերջույթի սպաստիկություն՝ ծալված արմունկ, սեղմված բռունցք, ծալված դաստակ',
-            'Ստորին վերջույթի սպաստիկություն՝ էկվինովարուսային ոտնաթաթ, ներբանային ծալված ոտնաթաթ և կոճ, ծալված ոտնամատներ',
-          ],
-        },
-        { title: 'Մաշկաբանություն և ուրոլոգիա', items: ['Առաջնային հիպերհիդրոզ', 'Մեզի անզսպություն'] },
-      ],
-      mechanismTitle: 'Ազդեցության մեխանիզմ',
-      mechanism:
-        'A տիպի բոտուլինային տոքսինը շրջափակում է խոլիներգիկ փոխանցումը նյարդամկանային սինապսում՝ կանխելով ացետիլխոլինի արտազատումը։ Այն արագ և բարձր խնամակցությամբ կապվում է նախասինապսային նյարդային թաղանթին։ Թերապևտիկ դեղաչափերով միջմկանային ներարկումը առաջացնում է մասնակի քիմիական դեներվացիա և մկանային ակտիվության տեղային նվազում։',
-    },
-    dosing: {
-      title: 'Դեղաչափ և կիրառման եղանակ',
-      body: 'Յուրաքանչյուր սրվակ լուծեք առանց կոնսերվանտի նատրիումի քլորիդ 0,9%-ով։ Արտադրողի կողմից առաջարկվող ծավալներ և վերջնական խտություններ՝',
-      cols: ['Թողարկման ձև', 'Լուծիչ մեկ սրվակի համար', 'Վերջնական խտություն'],
-      ml: 'մլ',
-      per: 'Մ / 0,1 մլ',
-    },
-    onset: {
-      title: 'Ազդեցության սկիզբ և տևողություն',
-      body: 'Ազդեցությունը սկսվում է ներարկումից մոտ 1 շաբաթ անց և առավելագույնին հասնում մոտ 4 շաբաթում։ Այն տևում է մոտ 4–6 ամիս։',
-      steps: [
-        { when: '1-ին օր', text: 'Ներարկում' },
-        { when: '1-ին շաբաթ', text: 'Ազդեցության սկիզբ' },
-        { when: '2–3-րդ շաբաթ', text: 'Հսկիչ այց՝ արդյունքը գնահատելու համար' },
-        { when: '4-րդ շաբաթ', text: 'Առավելագույն ազդեցություն' },
-        { when: '12+ շաբաթ', text: 'Անհրաժեշտության դեպքում կարելի է կրկնել դեղաչափը' },
-      ],
-    },
-    clinical: {
-      title: 'Կլինիկական հետազոտություններ',
-      body: 'Այս դեղաձևով A տիպի բոտուլինային տոքսինը հետազոտվել է նախակլինիկական, I/II և III փուլի փորձարկումներում Ռազի հիվանդանոցում՝ մաշկաբանական ռեֆերենս հիվանդանոցում։',
-      phase3: {
-        title: 'III փուլ. միջհոնքային կնճիռներ՝ համեմատած Dysport®-ի հետ',
-        text: 'Կրկնակի կույր, պատահականացված, համեմատական հետազոտություն, 2013 թ. հունիս–սեպտեմբեր։ Չափավոր և արտահայտված միջհոնքային կնճիռներով պացիենտները ստացել են 50 միավոր Medport® կամ Dysport® (աբոբոտուլինումտոքսին A)՝ 10 միավորանոց 5 ներարկումով հպարտության և հոնքակնճռող մկաններում։',
-        facts: [
-          ['Պացիենտներ', '301 սքրինինգ, 262 ընդգրկված (127 Medport®, 135 Dysport®)'],
-          ['Միջին տարիք', '38 ± 8,9 տարի (Medport®), 40 ± 9,7 տարի (Dysport®), մոտ 81%-ը կանայք'],
-          ['Արձագանքող', 'Առնվազն 2 աստիճանով բարելավում՝ և՛ հետազոտողի, և՛ պացիենտի գնահատմամբ'],
-        ],
-        chartTitle: 'Արձագանքողներն ըստ ներարկումից հետո օրերի',
-        day: 'Օր',
-        legend: ['Medport®', 'Dysport®'],
-        safetyTitle: 'Կողմնակի ազդեցություններ (% պացիենտներ)',
-        safetyCols: ['Կողմնակի ազդեցություն', 'Medport®', 'Dysport®'],
-        safetyRows: [
-          'Գլխացավ',
-          'Քնկոտություն',
-          'Կոպերի կախվածություն',
-          'Քթահոսություն',
-          'Գլխացավ քթահոսության հետ',
-          'Գլխացավ կոպերի կախվածության հետ',
-        ],
-        pValue: 'P արժեք',
-        conclusion:
-          '50 միավոր դեղաչափով Medport®-ը նույնքան արդյունավետ և անվտանգ էր, որքան Dysport®-ը։ Կողմնակի ազդեցությունները թեթև էին, անցողիկ և բուժում չէին պահանջում։',
-      },
-      phase12: {
-        title: 'I/II փուլ. առողջ կամավորներ',
-        text: 'Միջմկանային ներարկման անվտանգություն և արդյունավետություն 10, 20, 40 և 60 միավոր դեղաչափերով, 3–5 ներարկման կետ, գնահատված միջհոնքային կնճիռների ծանրության սանդղակով (գրանցում IRCT201201154536N2)։',
-        points: [
-          'Թերապևտիկ ազդեցություն դիտվել է բոլոր չորս դեղաչափերով։ Ազդեցությունը կախված էր դեղաչափից, առավել ամբողջական պատասխանը՝ 60 միավորի դեպքում։',
-          'Լուրջ կողմնակի երևույթներ չեն գրանցվել։ Գրանցված երևույթները (12 մասնակցից 1 գլխացավ, 1 ցավ ներարկման տեղում) անցողիկ էին։',
-        ],
-      },
-      preclinical: {
-        title: 'Նախակլինիկական հետազոտություն',
-        text: 'Ճագարների (3 խումբ) և առնետների (6 խումբ) մոտ պարէնտերալ ներմուծումից հետո արդյունավետության և անվտանգության գնահատումը մարդկանց մոտ հետազոտության համար մտահոգություն չի առաջացրել։',
-      },
-    },
-    safety: {
-      title: 'Անվտանգության տեղեկատվություն',
-      contraTitle: 'Հակացուցումներ',
-      contra: [
-        'Հայտնի ալերգիա ցանկացած բոտուլինային տոքսինի նկատմամբ, օրինակ՝ Myobloc®, Dysport® կամ Botox®',
-        'Ալերգիա կովի կաթի սպիտակուցի կամ Medport®-ի ցանկացած բաղադրիչի նկատմամբ',
-        'Նյարդամկանային, սրտային կամ թոքային հիվանդություններ',
-        'Վարակ ենթադրյալ ներարկման տեղում',
-      ],
-      populationsTitle: 'Կիրառումը հատուկ խմբերում',
-      populations: [
-        {
-          title: 'Հղիություն',
-          text: 'Հղի կանանց մոտ համապատասխան հետազոտություններ չկան։ Կիրառել միայն այն դեպքում, երբ հնարավոր օգուտը արդարացնում է պտղի համար հնարավոր ռիսկը։',
-        },
-        {
-          title: 'Կրծքով կերակրում',
-          text: 'Տվյալներ չկան մայրական կաթում բոտուլինային տոքսինի առկայության, կրծքով սնվող երեխայի վրա կամ կաթնարտադրության վրա ազդեցության մասին։',
-        },
-        {
-          title: 'Երեխաներ',
-          text: 'Խորհուրդ չի տրվում մինչև 18 տարեկանում՝ պարանոցային դիստոնիայի, միջհոնքային կնճիռների, բլեֆարոսպազմի, կիսադեմային սպազմի, առաջնային հիպերհիդրոզի և մեզի անզսպության դեպքում, և մինչև 2 տարեկանում՝ վերջույթների սպաստիկության դեպքում։',
-        },
-      ],
-      note: 'Այս ամփոփումը չի փոխարինում ներդիր թերթիկին։ Կիրառելուց առաջ կարդացեք դեղի ամբողջական նկարագիրը։',
+        'Medport®-ի կլինիկական ուղեցույց բժիշկների համար. ներարկման քարտեզներ, դեղաչափեր և տեխնիկա դեմքի, պարանոցի, հիպերհիդրոզի և միգրենի համար, պատրաստում և անվտանգություն։',
     },
   },
   company: {
@@ -648,7 +403,7 @@ const ru = {
   meta: {
     title: 'Medport® ботулинический токсин типа A | Esteline',
     description:
-      'Medport® — лиофилизированный ботулинический токсин типа A во флаконах по 150, 300 и 500 единиц от ООО «Эстелайн», Ереван, Армения. Показания, дозирование, клинические данные и информация о безопасности для специалистов здравоохранения.',
+      'Medport® — лиофилизированный ботулинический токсин типа A во флаконах по 150, 300 и 500 единиц от ООО «Эстелайн», Ереван, Армения. Клиническое руководство с картами инъекций, дозами и информацией о безопасности для специалистов здравоохранения.',
     ogImageAlt: 'Упаковка Medport® 500',
   },
   nav: {
@@ -737,117 +492,7 @@ const ru = {
     meta: {
       title: 'Медицинская информация | Medport®',
       description:
-        'Показания, дозирование, начало и длительность действия, клинические исследования и безопасность Medport® для специалистов здравоохранения.',
-    },
-    title: 'Медицинская информация',
-    lede: 'Всё, что нужно врачу о Medport®, по темам.',
-    tabsLabel: 'Темы',
-    tabs: ['Показания', 'Дозирование', 'Действие', 'Клинические данные', 'Безопасность'],
-    kicker: 'Медицинская информация для специалистов здравоохранения',
-    indications: {
-      title: 'Показания',
-      body: 'Medport® — ингибитор высвобождения ацетилхолина и миорелаксант, блокирующий нервно-мышечную передачу. Применяется для лечения нарушений, вызванных мышечным спазмом.',
-      groups: [
-        { title: 'Эстетическая медицина', items: ['Межбровные морщины'] },
-        {
-          title: 'Неврология',
-          items: [
-            'Цервикальная дистония',
-            'Блефароспазм и гемифациальный спазм',
-            'Спастичность верхней конечности: согнутый локоть, сжатый кулак, согнутое запястье',
-            'Спастичность нижней конечности: эквиноварусная стопа, подошвенное сгибание стопы и голеностопа, согнутые пальцы',
-          ],
-        },
-        { title: 'Дерматология и урология', items: ['Первичный гипергидроз', 'Недержание мочи'] },
-      ],
-      mechanismTitle: 'Механизм действия',
-      mechanism:
-        'Ботулинический токсин типа A блокирует холинергическую передачу в нервно-мышечном синапсе, препятствуя высвобождению ацетилхолина. Он быстро и с высоким сродством связывается с пресинаптической мембраной нерва. Внутримышечное введение в терапевтических дозах вызывает частичную химическую денервацию и локальное снижение мышечной активности.',
-    },
-    dosing: {
-      title: 'Дозирование и способ применения',
-      body: 'Каждый флакон разводят натрия хлоридом 0,9% без консервантов. Объёмы и конечные концентрации, рекомендованные производителем:',
-      cols: ['Форма выпуска', 'Растворитель на флакон', 'Конечная концентрация'],
-      ml: 'мл',
-      per: 'ЕД / 0,1 мл',
-    },
-    onset: {
-      title: 'Начало и длительность действия',
-      body: 'Эффект начинается примерно через 1 неделю после инъекции и достигает максимума примерно к 4 неделе. Он сохраняется около 4–6 месяцев.',
-      steps: [
-        { when: 'День 1', text: 'Инъекция' },
-        { when: 'Неделя 1', text: 'Начало эффекта' },
-        { when: 'Недели 2–3', text: 'Контрольный визит для оценки результата' },
-        { when: 'Неделя 4', text: 'Максимальный эффект' },
-        { when: 'Неделя 12+', text: 'При необходимости можно ввести повторную дозу' },
-      ],
-    },
-    clinical: {
-      title: 'Клинические исследования',
-      body: 'Ботулинический токсин типа A в этой лекарственной форме изучался в доклинических исследованиях и клинических исследованиях I/II и III фазы в больнице Рази — референсной дерматологической больнице.',
-      phase3: {
-        title: 'III фаза: межбровные морщины, сравнение с Dysport®',
-        text: 'Двойное слепое рандомизированное сравнительное исследование, июнь–сентябрь 2013 г. Пациенты с умеренными и выраженными межбровными морщинами получили 50 единиц Medport® или Dysport® (абоботулотоксин A) в виде 5 инъекций по 10 единиц в мышцу гордецов и мышцы, сморщивающие бровь.',
-        facts: [
-          ['Пациенты', '301 прошёл скрининг, 262 включены (127 Medport®, 135 Dysport®)'],
-          ['Средний возраст', '38 ± 8,9 года (Medport®), 40 ± 9,7 года (Dysport®); около 81% женщины'],
-          ['Ответ на лечение', 'Улучшение не менее чем на 2 степени по оценке и исследователя, и пациента'],
-        ],
-        chartTitle: 'Доля ответивших на лечение по дням после инъекции',
-        day: 'День',
-        legend: ['Medport®', 'Dysport®'],
-        safetyTitle: 'Нежелательные явления (% пациентов)',
-        safetyCols: ['Нежелательное явление', 'Medport®', 'Dysport®'],
-        safetyRows: [
-          'Головная боль',
-          'Сонливость',
-          'Опущение век',
-          'Ринорея',
-          'Головная боль с ринореей',
-          'Головная боль с опущением век',
-        ],
-        pValue: 'Значение P',
-        conclusion:
-          'В дозе 50 единиц Medport® был так же эффективен и безопасен, как Dysport®. Побочные эффекты были лёгкими, преходящими и не требовали лечения.',
-      },
-      phase12: {
-        title: 'I/II фаза: здоровые добровольцы',
-        text: 'Безопасность и эффективность внутримышечного введения в дозах 10, 20, 40 и 60 единиц, 3–5 точек инъекции, оценка по шкале выраженности межбровных морщин (регистрация IRCT201201154536N2).',
-        points: [
-          'Терапевтический эффект наблюдался при всех четырёх дозах. Эффект был дозозависимым, наиболее полный ответ — при 60 единицах.',
-          'Серьёзных нежелательных явлений не было. Зарегистрированные явления (1 головная боль, 1 боль в месте инъекции у 12 участников) были преходящими.',
-        ],
-      },
-      preclinical: {
-        title: 'Доклиническое исследование',
-        text: 'Оценка эффективности и безопасности после парентерального введения кроликам (3 группы) и крысам (6 групп) не выявила препятствий для исследований на людях.',
-      },
-    },
-    safety: {
-      title: 'Информация о безопасности',
-      contraTitle: 'Противопоказания',
-      contra: [
-        'Известная аллергия на любой препарат ботулинического токсина, например Myobloc®, Dysport® или Botox®',
-        'Аллергия на белок коровьего молока или на любой компонент Medport®',
-        'Нервно-мышечные, сердечные или лёгочные заболевания',
-        'Инфекция в предполагаемом месте инъекции',
-      ],
-      populationsTitle: 'Применение у особых групп пациентов',
-      populations: [
-        {
-          title: 'Беременность',
-          text: 'Адекватных исследований у беременных нет. Применять только если потенциальная польза оправдывает возможный риск для плода.',
-        },
-        {
-          title: 'Грудное вскармливание',
-          text: 'Нет данных о наличии ботулинического токсина в грудном молоке, о его влиянии на ребёнка или на выработку молока.',
-        },
-        {
-          title: 'Дети',
-          text: 'Не рекомендуется до 18 лет при цервикальной дистонии, межбровных морщинах, блефароспазме, гемифациальном спазме, первичном гипергидрозе и недержании мочи, а также до 2 лет при спастичности конечностей.',
-        },
-      ],
-      note: 'Эта сводка не заменяет инструкцию по применению. Перед применением ознакомьтесь с полной информацией о препарате.',
+        'Клиническое руководство Medport® для врачей: карты инъекций, дозы и техника для лица, шеи, при гипергидрозе и мигрени, подготовка и безопасность.',
     },
   },
   company: {
