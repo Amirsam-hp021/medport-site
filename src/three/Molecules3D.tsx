@@ -112,6 +112,13 @@ const ANCHORS: Record<Layout, Anchor[]> = {
   ],
 }
 
+/** Sub-pages on phones: the title and intro fill the middle of the screen, so keep to the top band and the edges. */
+const PAGE_PHONE: Anchor[] = [
+  { id: 'a', nx: -1.1, ny: 0.7, z: -4, scale: 0.55, rx: 0.3, ry: -0.4, rz: -0.15, drift: 0.05, spin: 0.06 },
+  { id: 'b', nx: 1.12, ny: 0.66, z: -3, scale: 0.45, rx: -0.2, ry: 0.5, rz: 0.2, drift: 0.03, spin: -0.05 },
+  { id: 'c', nx: 0.3, ny: 0.86, z: -14, scale: 0.5, rx: -0.3, ry: 1.2, rz: -0.5, drift: 0.02, spin: 0.07 },
+]
+
 /** Material strengths on the light page and on the navy page. */
 const LIGHT = { body: 0.1, back: 0.26, tube: 0.16, collar: 0.65, rim: 0.95, glow: 0.35, hi: 0.9 }
 const DEEP = { body: 0.04, back: 0.1, tube: 0.06, collar: 0.3, rim: 0.45, glow: 0.14, hi: 0.5 }
@@ -234,7 +241,7 @@ function ClusterMesh({ c, mats, geo, onHighlight }: { c: Cluster; mats: Mats; ge
   )
 }
 
-export function Molecules3D({ device }: { device: DeviceProfile }) {
+export function Molecules3D({ device, page = false }: { device: DeviceProfile; page?: boolean }) {
   const layout = useStore(layoutStore)
   const camera = useThree((s) => s.camera) as PerspectiveCamera
   const scene = useThree((s) => s.scene)
@@ -284,7 +291,7 @@ export function Molecules3D({ device }: { device: DeviceProfile }) {
     }
   }, [scene])
 
-  const anchors = ANCHORS[layout]
+  const anchors = page && layout === 'phone' ? PAGE_PHONE : ANCHORS[layout]
   // Highlight groups per cluster, rebuilt with the layout so removed clusters are dropped.
   const highlights = useMemo(() => anchors.map(() => new Set<Group>()), [anchors])
 

@@ -55,7 +55,7 @@ export default function AboutScene() {
         <Environment />
         <KeyLight shadowSize={512} />
         <hemisphereLight args={[0xffffff, 0xc4d2de, 0.35 * Math.PI]} />
-        <Molecules3D device={device} />
+        <Molecules3D device={device} page />
         <Pointer device={device} />
       </Canvas>
     </div>

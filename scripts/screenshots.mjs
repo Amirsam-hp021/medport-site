@@ -118,7 +118,7 @@ const SUBPAGES = [
 ]
 for (const [name, hashes] of SUBPAGES) {
   for (const loc of ['', 'hy/', 'ru/']) {
-    for (const sizeName of ['390x844', '1440x900']) {
+    for (const sizeName of ['360x740', '390x844', '1440x900']) {
       const size = SIZES.find((x) => x.name === sizeName)
       const dir = `screenshots/${name}/${loc || 'en/'}${size.name}`
       await mkdir(dir, { recursive: true })

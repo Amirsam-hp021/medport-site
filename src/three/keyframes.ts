@@ -82,7 +82,8 @@ export const KEYFRAMES: Record<Kind, Pose[]> = {
       vfree: 1, vx: 0.1, vy: 0.15, vz: 0.8, vrx: 0.08, vry: LABEL_FRONT, vs: 1.6, idle: 0.6,
     },
     { ...base, ...vialAway, row: 1, idle: 1, mx: 0, my: 0, mz: 0, mrx: CAROUSEL.rx, mry: CAROUSEL.ry, ms: CAROUSEL.s },
-    { ...base, ...vialAway, mx: 0, my: 0, mz: 0.3, mrx: 1.0, mry: -0.18, ms: 1.25 },
+    // Phones: less top-down than desktop so the box front stays readable, and small enough to stay on screen.
+    { ...base, ...vialAway, mx: 0, my: 0, mz: 0, mrx: 0.62, mry: -0.3, ms: 1.0 },
     { ...base, ...vialAway, mx: 0, my: 0.05, mz: 0, mrx: 0.2, mry: -2.55, ms: 1.1 },
     { ...base, ...vialAway, mx: 0.1, my: -0.1, mz: -0.4, mrx: 0.24, mry: -3.75, ms: 0.95 },
   ],
